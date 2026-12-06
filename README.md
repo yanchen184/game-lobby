@@ -34,6 +34,7 @@ game.yanchen.app 的遊戲入口：列出所有遊戲，並提供跨 *.yanchen.a
 | `public/_headers` | 靜態檔安全標頭；`/sdk/*` 允許跨來源載入 |
 | `scripts/build_assets.py` | `assets/*.png` → `public/assets/*.webp`，並寫回 games.json 的 image |
 | `scripts/e2e.mjs` | Playwright 流程驗證 |
+| `docs/integration-status.md` | 各遊戲接入大廳帳號的狀態 |
 | `docs/prototype/` | 最初的靜態雛形 |
 
 ## API
@@ -60,4 +61,4 @@ if (!user) location.assign(loginUrl());
 const { ticket: jwt } = await ticket('j7'); // 送給遊戲後端，用 JWKS 驗 iss=https://game.yanchen.app、aud=j7
 ```
 
-目前各遊戲尚未接入 SDK；大廳登入只在大廳內生效。
+各遊戲接入狀態見 `docs/integration-status.md`：詐賭巫師已實作伺服器驗票並在本機實測（yanchen184/cheaty-mages#25，未部署），其餘遊戲尚未接入。
