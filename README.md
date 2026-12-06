@@ -1,0 +1,63 @@
+# 遊戲王大廳
+
+game.yanchen.app 的遊戲入口：列出所有遊戲，並提供跨 *.yanchen.app 的統一帳號。
+
+```
+瀏覽器 → Cloudflare Worker（public/ 靜態頁 + /api/*）→ Durable Object AccountStore（SQLite：帳號、session、遊玩紀錄）
+遊戲頁 → /sdk/yc-game-auth.js → /api/ticket?aud=<遊戲 id> → 遊戲後端以 /.well-known/jwks.json 驗 ES256 票證
+```
+
+## 本機開發
+
+1. `npm install`
+2. `npx playwright install chromium`
+3. `npm run dev`（http://localhost:8787）
+4. `npm test`（單元測試）
+5. `BASE_URL=http://localhost:8787 SHOT_DIR=docs/screenshots/local npm run test:e2e`（瀏覽器流程＋截圖）
+
+## 部署
+
+1. 設定環境變數 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`
+2. `npm run deploy`
+3. `BASE_URL=https://game.yanchen.app SHOT_DIR=docs/screenshots/prod npm run test:e2e`
+
+只會建立 Worker `game-lobby` 與自訂網域 game.yanchen.app，不動其他子網域。
+
+## 東西放哪
+
+| 路徑 | 內容 |
+|------|------|
+| `src/games.json` | 遊戲目錄：名稱、玩法、人數、狀態、網址、插畫 |
+| `src/worker.js` | 路由、cookie、CORS |
+| `src/account-store.js` | Durable Object：帳號、session、票證簽發、遊玩紀錄 |
+| `public/` | 大廳、登入頁、SDK |
+| `public/_headers` | 靜態檔安全標頭；`/sdk/*` 允許跨來源載入 |
+| `scripts/build_assets.py` | `assets/*.png` → `public/assets/*.webp`，並寫回 games.json 的 image |
+| `scripts/e2e.mjs` | Playwright 流程驗證 |
+| `docs/prototype/` | 最初的靜態雛形 |
+
+## API
+
+| 方法 | 路徑 | 說明 |
+|------|------|------|
+| GET | `/api/games` | 遊戲目錄 |
+| GET | `/api/session` | 目前登入者與最近遊玩；未登入 `user: null` |
+| POST | `/api/auth/register` | `{name,email,password}` |
+| POST | `/api/auth/login` | `{email,password}` |
+| POST | `/api/auth/logout` | 清除 session |
+| GET | `/api/ticket?aud=<id>` | 5 分鐘 ES256 票證，`aud` 必須是目錄內的遊戲 id |
+| POST | `/api/plays` | `{gameId}` 記錄遊玩 |
+| GET | `/.well-known/jwks.json` | 票證公鑰 |
+
+POST 需帶 Origin（同源或 `https://*.yanchen.app`）。Session cookie `yc_game_session`：HttpOnly、Secure、SameSite=Lax、Domain=.yanchen.app。
+
+## 遊戲接入
+
+```js
+import { session, ticket, loginUrl } from 'https://game.yanchen.app/sdk/yc-game-auth.js';
+const { user } = await session();
+if (!user) location.assign(loginUrl());
+const { ticket: jwt } = await ticket('j7'); // 送給遊戲後端，用 JWKS 驗 iss=https://game.yanchen.app、aud=j7
+```
+
+目前各遊戲尚未接入 SDK；大廳登入只在大廳內生效。

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>遊戲王｜線上桌遊平台</title>
+  <meta name="description" content="和朋友一起玩的線上桌遊入口：一個帳號登入，查看每款遊戲的玩法與開放狀態。">
+  <meta name="theme-color" content="#14232f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <symbol id="i-crown" viewBox="0 0 48 48"><path fill="currentColor" d="M6 16l9 8 9-14 9 14 9-8-4 22H10z"/><rect x="10" y="40" width="28" height="4" rx="1.5" fill="currentColor"/><circle cx="6" cy="14" r="3" fill="currentColor"/><circle cx="24" cy="8" r="3" fill="currentColor"/><circle cx="42" cy="14" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="遊戲王 首頁">
+        <svg class="brand-logo" aria-hidden="true"><use href="#i-crown"/></svg>
+        <span class="brand-name">遊戲王</span>
+        <span class="brand-tag">線上桌遊平台</span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#top" aria-current="true"><svg aria-hidden="true"><use href="#i-home"/></svg>首頁</a>
+        <a href="#games"><svg aria-hidden="true"><use href="#i-grid"/></svg>遊戲目錄</a>
+        <a href="#guide"><svg aria-hidden="true"><use href="#i-book"/></svg>玩法指南</a>
+        <a href="#news"><svg aria-hidden="true"><use href="#i-bell"/></svg>最新消息</a>
+      </nav>
+      <div class="account" id="account">
+        <a class="btn-gold" id="login-link" href="/login.html"><svg aria-hidden="true"><use href="#i-user"/></svg>登入</a>
+        <button class="account-button" id="account-button" type="button" aria-haspopup="true" aria-expanded="false" hidden>
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+          <span class="account-name" id="account-name"></span>
+        </button>
+        <div class="account-menu" id="account-menu" hidden>
+          <p id="account-email"></p>
+          <button type="button" id="logout-button">登出</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <h1>和朋友一起玩</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <p>精選桌遊・線上開局・輕鬆相聚</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="games" aria-labelledby="games-title">
+      <h2 id="games-title" class="visually-hidden">遊戲目錄</h2>
+      <div class="toolbar">
+        <label class="search">
+          <span class="visually-hidden">搜尋遊戲</span>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="搜尋遊戲名稱、玩法或類型" autocomplete="off">
+        </label>
+        <div class="filters">
+          <span class="filters-label" id="filters-label">遊戲分類</span>
+          <div class="chips" id="chips" role="group" aria-labelledby="filters-label"></div>
+        </div>
+      </div>
+      <div class="summary-row">
+        <span id="result-count" aria-live="polite"></span>
+        <label class="toggle"><input type="checkbox" id="live-only">只看可遊玩</label>
+      </div>
+      <section class="recent" id="recent" hidden aria-labelledby="recent-title">
+        <h2 id="recent-title">最近遊玩</h2>
+        <ul id="recent-list"></ul>
+      </section>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>找不到符合的遊戲，試試其他關鍵字或分類。</p>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">玩法指南</h2>
+      <ol class="steps">
+        <li><h3>登入一次</h3><p>在大廳用電子郵件註冊或登入，登入狀態對所有 yanchen.app 遊戲有效。</p></li>
+        <li><h3>挑一款遊戲</h3><p>用搜尋或分類找遊戲，點卡片看人數、玩法與目前開放狀態。</p></li>
+        <li><h3>開始遊戲</h3><p>標示「可遊玩」的遊戲按「開始遊戲」就會開啟，大廳會記下最近玩過的遊戲。</p></li>
+      </ol>
+      <p class="note">各遊戲原本的存檔仍保存在各自的網站；目前大廳帳號尚未接入個別遊戲，遊戲內是否沿用大廳登入，以各卡片的狀態說明為準。</p>
+    </section>
+
+    <section class="section" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">最新消息</h2>
+      <ul class="news">
+        <li><strong>2026-12-06</strong><span>遊戲王大廳開放：整理 15 款遊戲的玩法與狀態，提供統一帳號登入。</span></li>
+        <li><strong>2026-12-06</strong><span>戰旗 J7 Reborn、台北狂騎、海鹽與紙、詐賭巫師可以直接開啟；其他遊戲整備中。</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">遊戲王・線上桌遊平台｜資料檢查日期 <span id="checked-at"></span></footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-media" id="detail-media"></div>
+    <button class="detail-close" type="button" id="detail-close" aria-label="關閉">×</button>
+    <div class="detail-body">
+      <h2 id="detail-title"></h2>
+      <div id="detail-status"></div>
+      <dl>
+        <dt>人數</dt><dd id="detail-players"></dd>
+        <dt>類型</dt><dd id="detail-categories"></dd>
+        <dt>玩法</dt><dd id="detail-gameplay"></dd>
+        <dt>特色</dt><dd><ul id="detail-features"></ul></dd>
+        <dt>狀態說明</dt><dd id="detail-note"></dd>
+      </dl>
+      <div class="detail-actions" id="detail-actions"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>登入｜遊戲王</title>
+  <meta name="theme-color" content="#14232f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: #10251b url('assets/hero.webp') center / cover no-repeat; }
+    body::before { content: ''; position: fixed; inset: 0; background: rgba(9, 22, 15, 0.55); }
+    .auth { position: relative; width: min(420px, 100%); padding: 28px; border-radius: 22px; background: var(--card); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+    .auth-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--navy); text-decoration: none; }
+    .auth-brand svg { width: 34px; height: 34px; color: var(--gold-2); }
+    .auth-brand span { font-family: var(--serif); font-weight: 900; font-size: 1.5rem; letter-spacing: 0.08em; }
+    .auth > p { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.95rem; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: #ece4d2; margin-bottom: 18px; }
+    .tabs button { padding: 10px; border: 0; border-radius: 9px; background: transparent; cursor: pointer; font-weight: 600; color: var(--ink-soft); }
+    .tabs button[aria-selected='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+    input { height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; }
+    input:focus-visible { outline: 3px solid rgba(31, 91, 58, 0.3); border-color: var(--green); }
+    .hint { font-weight: 400; font-size: 0.82rem; color: var(--ink-soft); }
+    .submit { justify-content: center; padding: 12px; font-size: 1rem; }
+    .error { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fdecea; color: #8a1f17; font-size: 0.92rem; }
+    .error[hidden], [data-panel][hidden] { display: none; }
+    .back { display: block; margin-top: 16px; text-align: center; color: var(--ink-soft); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main class="auth">
+    <a class="auth-brand" href="/">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M6 16l9 8 9-14 9 14 9-8-4 22H10z"/><rect x="10" y="40" width="28" height="4" rx="1.5" fill="currentColor"/></svg>
+      <span>遊戲王</span>
+    </a>
+    <p>一個帳號，登入所有 yanchen.app 遊戲。</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">登入</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="form-register">註冊</button>
+    </div>
+    <form id="form-login" data-panel="login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <label>電子郵件<input name="email" type="email" autocomplete="username" required></label>
+      <label>密碼<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn-gold submit" type="submit">登入</button>
+    </form>
+    <form id="form-register" data-panel="register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+      <label>暱稱<input name="name" type="text" maxlength="20" autocomplete="nickname" required></label>
+      <label>電子郵件<input name="email" type="email" autocomplete="email" required></label>
+      <label>密碼 <span class="hint">至少 8 個字元</span><input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn-gold submit" type="submit">建立帳號</button>
+    </form>
+    <a class="back" href="/">回到大廳</a>
+  </main>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    function safeReturn(value) {
+      if (!value) return '/';
+      try {
+        const url = new URL(value, location.origin);
+        if (url.origin === location.origin) return url.pathname + url.search + url.hash;
+        if (url.protocol === 'https:' && (url.hostname === 'yanchen.app' || url.hostname.endsWith('.yanchen.app'))) return url.href;
+      } catch {}
+      return '/';
+    }
+    const returnTo = safeReturn(params.get('return'));
+
+    function select(kind) {
+      for (const name of ['login', 'register']) {
+        document.getElementById(`tab-${name}`).setAttribute('aria-selected', String(name === kind));
+        document.getElementById(`form-${name}`).hidden = name !== kind;
+      }
+    }
+    document.getElementById('tab-login').addEventListener('click', () => select('login'));
+    document.getElementById('tab-register').addEventListener('click', () => select('register'));
+    if (params.get('mode') === 'register') select('register');
+
+    for (const form of document.querySelectorAll('form')) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const error = form.querySelector('.error');
+        const button = form.querySelector('button[type=submit]');
+        error.hidden = true;
+        button.disabled = true;
+        try {
+          const response = await fetch(`/api/auth/${form.dataset.panel}`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          const body = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(body.error ?? '登入失敗，請稍後再試。');
+          location.assign(returnTo);
+        } catch (err) {
+          error.textContent = err.message;
+          error.hidden = false;
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

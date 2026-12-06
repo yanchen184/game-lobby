@@ -1,0 +1,40 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const catalog = JSON.parse(readFileSync(new URL('../src/games.json', import.meta.url), 'utf8'));
+const REQUIRED = ['台北狂騎', '海鹽與紙', '永恆山谷', '情書', '記憶翻牌', '西洋棋', '黑白棋', '自走棋', '殺戮尖塔', '倒球', '21 點', '自行車策略', '戰旗 J7', '詐賭巫師'];
+
+test('catalog lists every confirmed game', () => {
+  const names = catalog.games.map((g) => g.name).join('|');
+  for (const name of REQUIRED) assert.ok(names.includes(name), `missing ${name}`);
+});
+
+test('game ids are unique and categories are known', () => {
+  const ids = catalog.games.map((g) => g.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const game of catalog.games) {
+    for (const c of game.categories) assert.ok(catalog.categories.includes(c), `${game.id}: ${c}`);
+  }
+});
+
+test('only live games have a url, and it is https on yanchen.app', () => {
+  for (const game of catalog.games) {
+    assert.ok(['live', 'preparing'].includes(game.status), game.id);
+    if (game.status === 'live') assert.match(game.url, /^https:\/\/[a-z0-9-]+\.yanchen\.app\/$/, game.id);
+    else assert.equal(game.url, undefined, `${game.id} is not live but has a url`);
+  }
+});
+
+test('every referenced illustration exists', () => {
+  for (const game of catalog.games) {
+    if (game.image) assert.ok(existsSync(new URL(`../public/${game.image}`, import.meta.url)), `${game.id}: ${game.image}`);
+  }
+});
+
+test('every game has a complete introduction', () => {
+  for (const g of catalog.games) {
+    for (const field of ['name', 'players', 'summary', 'gameplay', 'statusNote']) assert.ok(g[field]?.length > 0, `${g.id}.${field}`);
+    assert.ok(g.features.length > 0, `${g.id}.features`);
+  }
+});
