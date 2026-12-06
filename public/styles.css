@@ -63,9 +63,9 @@ button, input { font: inherit; }
 .account-menu button:hover { background: #f3efe6; }
 
 /* Hero */
-.hero { position: relative; min-height: 300px; display: grid; place-items: center; text-align: center; color: #fbf1d6; overflow: hidden; background: #10251b url('assets/hero.webp') center 42% / cover no-repeat; }
+.hero { position: relative; min-height: 240px; display: grid; place-items: center; text-align: center; color: #fbf1d6; overflow: hidden; background: #10251b url('assets/hero.webp') center 42% / cover no-repeat; }
 .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(9, 22, 15, 0.15), rgba(9, 22, 15, 0.55)); }
-.hero-content { position: relative; z-index: 1; padding: 48px 20px; }
+.hero-content { position: relative; z-index: 1; padding: 32px 20px; }
 .hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: 0.06em; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5); }
 .hero p { margin: 18px 0 0; font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0.3em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
 .hero-rule { width: min(380px, 70vw); height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
