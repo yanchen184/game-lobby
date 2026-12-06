@@ -10,7 +10,7 @@
 | 海鹽與紙 | `sea-salt-paper` | salt.yanchen.app | 未接入 | Firebase 專案，需一個能驗 ES256 票證的後端（例如換發 Firebase custom token） |
 | 永恆山谷 | `vale` | — | 未上線 | 上線後再接 |
 | 情書 | `love-letter` | — | 未上線 | 同上 |
-| 記憶翻牌 | `memory` | — | 未上線 | 同上 |
+| 記憶翻牌 | `memory` | GitHub Pages＋Railway 對戰伺服器（舊版，未含帳號） | 已實作，未合併、未部署 | yanchen184/memory-battle#2；本機 round-trip 14/14（該 repo `docs/lobby-sso.md`）。前端不在 *.yanchen.app，登入後無法導回遊戲；未以帳號去重座位、重連不認帳號 |
 | 西洋棋 | `chess` | — | 未上線 | 同上 |
 | 黑白棋 | `reversi` | — | 未上線 | 同上 |
 | 自走棋 | `auto-chess` | — | 未上線 | 同上 |
