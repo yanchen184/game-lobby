@@ -40,6 +40,8 @@ jobs:
         run: BASE_URL=http://localhost:8788 SHOT_DIR=ci-evidence node scripts/origin-check.mjs
       - name: Browser happy flow
         run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence npm run test:e2e
+      - name: Login return URL stays on lobby or registered games
+        run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence node scripts/return-check.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -56,6 +56,7 @@
     <a class="back" href="/">回到大廳</a>
   </main>
   <script type="module">
+    import { safeReturnTarget } from '/return-url.js';
     const params = new URLSearchParams(location.search);
     async function gameOrigins() {
       try {
@@ -65,16 +66,7 @@
         return new Set();
       }
     }
-    async function safeReturn(value) {
-      if (!value) return '/';
-      try {
-        const url = new URL(value, location.origin);
-        if (url.origin === location.origin) return url.pathname + url.search + url.hash;
-        if (url.protocol === 'https:' && (await gameOrigins()).has(url.origin)) return url.href;
-      } catch {}
-      return '/';
-    }
-    const returnTo = safeReturn(params.get('return'));
+    const returnTo = gameOrigins().then((origins) => safeReturnTarget(params.get('return'), location.origin, origins));
 
     function select(kind) {
       for (const name of ['login', 'register']) {

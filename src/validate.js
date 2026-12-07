@@ -72,17 +72,3 @@ export function createOriginPolicy(games) {
     },
   };
 }
-
-/** Returns a safe redirect target, or '/' when the requested one is not a registered game origin. */
-export function safeReturnUrl(value, serviceOrigin, policy) {
-  if (!value) return '/';
-  const service = new URL(serviceOrigin);
-  let url;
-  try {
-    url = new URL(value, service);
-  } catch {
-    return '/';
-  }
-  if (url.origin === service.origin) return `${url.pathname}${url.search}${url.hash}`;
-  return url.protocol === 'https:' && policy.isAllowedOrigin(url.origin, service.hostname) ? url.href : '/';
-}

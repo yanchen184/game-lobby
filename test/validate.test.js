@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeEmail, checkPassword, normalizeName, createOriginPolicy, safeReturnUrl, ValidationError } from '../src/validate.js';
+import { normalizeEmail, checkPassword, normalizeName, createOriginPolicy, ValidationError } from '../src/validate.js';
 
 const policy = createOriginPolicy([
   { id: 'j7', origins: ['https://j7.yanchen.app'] },
@@ -65,15 +65,4 @@ test('mayRequestTicket only lets a game origin request its own audience', () => 
   assert.equal(policy.mayRequestTicket('https://j7.yanchen.app', 'unknown', host), false);
   assert.equal(policy.mayRequestTicket(null, 'j7', host), false);
   assert.equal(policy.mayRequestTicket('http://localhost:5298', 'love-letter', 'localhost'), true);
-});
-
-test('safeReturnUrl keeps same-origin paths and registered games, rejects others', () => {
-  const origin = 'https://game.yanchen.app';
-  assert.equal(safeReturnUrl('/#games', origin, policy), '/#games');
-  assert.equal(safeReturnUrl('https://j7.yanchen.app/play', origin, policy), 'https://j7.yanchen.app/play');
-  assert.equal(safeReturnUrl('https://html.yanchen.app/x/', origin, policy), '/');
-  assert.equal(safeReturnUrl('https://evil.com/', origin, policy), '/');
-  assert.equal(safeReturnUrl('//evil.com/x', origin, policy), '/');
-  assert.equal(safeReturnUrl('javascript:alert(1)', origin, policy), '/');
-  assert.equal(safeReturnUrl('', origin, policy), '/');
 });
