@@ -1,6 +1,6 @@
 // 以真實瀏覽器跑大廳 happy flow 並截圖。用法：先 `npm run dev`，再 `BASE_URL=http://localhost:8787 npm run test:e2e`。
 import { chromium } from 'playwright';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { verifyTicket } from './ticket.mjs';
 
@@ -9,6 +9,10 @@ const OUT = process.env.SHOT_DIR ?? 'docs/screenshots';
 const email = `e2e-${Date.now()}@example.com`;
 const password = 'e2e-password-123';
 const results = [];
+const catalog = JSON.parse(await readFile(new URL('../src/games.json', import.meta.url), 'utf8'));
+const games = Array.isArray(catalog) ? catalog : catalog.games;
+const total = games.length;
+const liveTotal = games.filter((g) => g.status === 'live').length;
 
 function step(name, ok, detail = '') {
   results.push({ name, ok, detail });
@@ -28,20 +32,20 @@ try {
   await page.goto(BASE);
   await page.waitForSelector('.card');
   const cards = await page.locator('.card').count();
-  step('目錄列出 15 款遊戲', cards === 15, `${cards} 張卡`);
+  step(`目錄列出 ${total} 款遊戲`, cards === total, `${cards} 張卡`);
   const live = await page.locator('.status-live').count();
-  step('只有 4 款標示可遊玩', live === 4, `${live} 款`);
+  step(`只有 ${liveTotal} 款標示可遊玩`, live === liveTotal, `${live} 款`);
   await page.screenshot({ path: `${OUT}/01-desktop-guest.png`, fullPage: true });
 
   await page.fill('#search', '棋');
   await page.waitForTimeout(200);
   const searched = await page.locator('.card .card-title').allTextContents();
-  step('搜尋「棋」', searched.length > 0 && searched.length < 15, searched.join('、'));
+  step('搜尋「棋」', searched.length > 0 && searched.length < total, searched.join('、'));
   await page.screenshot({ path: `${OUT}/02-search.png` });
   await page.fill('#search', '');
   await page.getByRole('button', { name: '卡牌', exact: true }).click();
   const cardGames = await page.locator('.card .card-title').allTextContents();
-  step('分類「卡牌」', cardGames.length > 0 && cardGames.length < 15, cardGames.join('、'));
+  step('分類「卡牌」', cardGames.length > 0 && cardGames.length < total, cardGames.join('、'));
   await page.screenshot({ path: `${OUT}/03-filter-card.png` });
   await page.getByRole('button', { name: '全部', exact: true }).click();
 
