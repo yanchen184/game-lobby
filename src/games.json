@@ -100,7 +100,8 @@
       "origins": [
         "https://ws.yanchen.app"
       ],
-      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；牌表為原創試作，修正中的 PR #24 尚未部署。"
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；牌表為原創試作，修正中的 PR #24 尚未部署。",
+      "image": "assets/cheaty-mages.webp"
     },
     {
       "id": "vale",
@@ -160,7 +161,8 @@
       "origins": [
         "https://memory.yanchen.app"
       ],
-      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署，連線對戰的伺服器尚未部署。"
+      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署，連線對戰的伺服器尚未部署。",
+      "image": "assets/memory.webp"
     },
     {
       "id": "chess",
@@ -178,7 +180,8 @@
         "1A2B 對戰"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。"
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。",
+      "image": "assets/chess.webp"
     },
     {
       "id": "reversi",
@@ -196,7 +199,8 @@
         "自動判定合法步"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署。"
+      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署。",
+      "image": "assets/reversi.webp"
     },
     {
       "id": "auto-chess",
@@ -214,7 +218,8 @@
         "自動戰鬥結算"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。"
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。",
+      "image": "assets/auto-chess.webp"
     },
     {
       "id": "spire",
@@ -232,7 +237,8 @@
         "勝敗結算"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #3 檢查通過但未部署。"
+      "statusNote": "尚未上線；修正中的 PR #3 檢查通過但未部署。",
+      "image": "assets/spire.webp"
     },
     {
       "id": "ball-sort",
@@ -249,7 +255,8 @@
         "結算紀錄"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #4 未部署，正式版本（v1 或 v2）未確認。"
+      "statusNote": "尚未上線；修正中的 PR #4 未部署，正式版本（v1 或 v2）未確認。",
+      "image": "assets/ball-sort.webp"
     },
     {
       "id": "blackjack",
@@ -267,7 +274,8 @@
         "多人同桌"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，後端主機沒有部署權限。"
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，後端主機沒有部署權限。",
+      "image": "assets/blackjack.webp"
     },
     {
       "id": "cycling-strategy",
@@ -285,7 +293,8 @@
         "再玩一次"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；畫面上的電腦對手開關目前沒有作用。"
+      "statusNote": "尚未上線；畫面上的電腦對手開關目前沒有作用。",
+      "image": "assets/cycling-strategy.webp"
     },
     {
       "id": "cycling-tactics",
@@ -303,7 +312,8 @@
         "賽道競速"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；網站入口還沒接上遊戲畫面。與「自行車策略」是不同專案。"
+      "statusNote": "尚未上線；網站入口還沒接上遊戲畫面。與「自行車策略」是不同專案。",
+      "image": "assets/cycling-tactics.webp"
     }
   ]
 }
