@@ -145,8 +145,9 @@
       "origins": [
         "https://love.yanchen.app"
       ],
-      "status": "preparing",
-      "statusNote": "前端已部署到 love.yanchen.app；房間與出牌都走 Firebase Cloud Functions，專案尚未升級 Blaze 付費方案，後端還沒部署，暫時不能玩。",
+      "status": "live",
+      "url": "https://love.yanchen.app/",
+      "statusNote": "使用大廳帳號加入對局。2026-12-08 已在正式環境以桌機與手機各登入一個帳號，同桌打完一場。",
       "image": "assets/love-letter.webp"
     },
     {
