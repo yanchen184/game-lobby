@@ -265,7 +265,10 @@
         "結算紀錄"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #4 未部署，正式版本（v1 或 v2）未確認。",
+      "origins": [
+        "https://ballsort.yanchen.app"
+      ],
+      "statusNote": "部署到 ballsort.yanchen.app，正式環境驗收中（大廳登入、完整一局、登出）。",
       "image": "assets/ball-sort.webp"
     },
     {
