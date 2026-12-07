@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { createPublicKey, createVerify } from 'node:crypto';
+import { verifyTicket } from './ticket.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8787';
 const OUT = process.env.SHOT_DIR ?? 'docs/screenshots';
@@ -16,17 +16,7 @@ function step(name, ok, detail = '') {
   if (!ok) process.exitCode = 1;
 }
 
-const settle = (p) => p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
-
-function verifyTicket(ticket, jwks) {
-  const [h, p, s] = ticket.split('.');
-  const header = JSON.parse(Buffer.from(h, 'base64url'));
-  const jwk = jwks.keys.find((k) => k.kid === header.kid);
-  const verifier = createVerify('SHA256');
-  verifier.update(`${h}.${p}`);
-  const ok = verifier.verify({ key: createPublicKey({ key: jwk, format: 'jwk' }), dsaEncoding: 'ieee-p1363' }, Buffer.from(s, 'base64url'));
-  return { ok, payload: JSON.parse(Buffer.from(p, 'base64url')) };
-}
+const settle = (p) => p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();

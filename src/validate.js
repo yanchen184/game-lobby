@@ -40,34 +40,35 @@ function isLocalHost(hostname) {
   return hostname === 'localhost' || hostname === '127.0.0.1';
 }
 
-/** Hosts that may share the session: yanchen.app and its subdomains; localhost only when the service itself runs on localhost. */
-export function isTrustedHost(hostname, serviceHost) {
-  if (hostname === 'yanchen.app' || hostname.endsWith('.yanchen.app')) return true;
-  return isLocalHost(serviceHost) && isLocalHost(hostname);
+function parseOrigin(origin) {
+  if (!origin) return null;
+  try {
+    const url = new URL(origin);
+    return url.origin === origin ? url : null;
+  } catch {
+    return null;
+  }
 }
 
-export function isAllowedOrigin(origin, serviceHost) {
-  if (!origin) return false;
-  let url;
-  try {
-    url = new URL(origin);
-  } catch {
-    return false;
-  }
-  const secure = url.protocol === 'https:' || (url.protocol === 'http:' && isLocalHost(url.hostname));
-  return secure && isTrustedHost(url.hostname, serviceHost);
+function isLocalPair(origin, serviceHost) {
+  const url = parseOrigin(origin);
+  return Boolean(url) && url.protocol === 'http:' && isLocalHost(url.hostname) && isLocalHost(serviceHost);
 }
 
-/** Returns a safe redirect target, or '/' when the requested one is not trusted. */
-export function safeReturnUrl(value, serviceOrigin) {
-  if (!value) return '/';
-  const service = new URL(serviceOrigin);
-  let url;
-  try {
-    url = new URL(value, service);
-  } catch {
-    return '/';
-  }
-  if (url.origin === service.origin) return `${url.pathname}${url.search}${url.hash}`;
-  return isAllowedOrigin(url.origin, service.hostname) ? url.href : '/';
+/**
+ * Origin rules built from the catalog. Each game lists the exact origins its pages run on;
+ * only those origins may read the session cross-origin, and only a game's own origins may get its ticket.
+ * http://localhost and http://127.0.0.1 are allowed only when the lobby itself runs on localhost.
+ */
+export function createOriginPolicy(games) {
+  const byGame = new Map(games.map((game) => [game.id, new Set(game.origins ?? [])]));
+  const all = new Set([...byGame.values()].flatMap((origins) => [...origins]));
+  return {
+    isAllowedOrigin(origin, serviceHost) {
+      return all.has(origin) || isLocalPair(origin, serviceHost);
+    },
+    mayRequestTicket(origin, gameId, serviceHost) {
+      return Boolean(byGame.get(gameId)?.has(origin)) || isLocalPair(origin, serviceHost);
+    },
+  };
 }

@@ -56,17 +56,17 @@
     <a class="back" href="/">回到大廳</a>
   </main>
   <script type="module">
+    import { safeReturnTarget } from '/return-url.js';
     const params = new URLSearchParams(location.search);
-    function safeReturn(value) {
-      if (!value) return '/';
+    async function gameOrigins() {
       try {
-        const url = new URL(value, location.origin);
-        if (url.origin === location.origin) return url.pathname + url.search + url.hash;
-        if (url.protocol === 'https:' && (url.hostname === 'yanchen.app' || url.hostname.endsWith('.yanchen.app'))) return url.href;
-      } catch {}
-      return '/';
+        const { games } = await fetch('/api/games').then((r) => r.json());
+        return new Set(games.flatMap((g) => g.origins ?? []));
+      } catch {
+        return new Set();
+      }
     }
-    const returnTo = safeReturn(params.get('return'));
+    const returnTo = gameOrigins().then((origins) => safeReturnTarget(params.get('return'), location.origin, origins));
 
     function select(kind) {
       for (const name of ['login', 'register']) {
@@ -94,7 +94,7 @@
           });
           const body = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(body.error ?? '登入失敗，請稍後再試。');
-          location.assign(returnTo);
+          location.assign(await returnTo);
         } catch (err) {
           error.textContent = err.message;
           error.hidden = false;

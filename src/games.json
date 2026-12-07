@@ -27,6 +27,9 @@
       ],
       "status": "live",
       "url": "https://j7.yanchen.app/",
+      "origins": [
+        "https://j7.yanchen.app"
+      ],
       "statusNote": "網站可開啟（2026-12-06 檢查回應 200）。",
       "image": "assets/j7.webp",
       "imageNote": "概念插畫，尚未核對是否符合遊戲美術。"
@@ -48,6 +51,9 @@
       ],
       "status": "live",
       "url": "https://bike.yanchen.app/",
+      "origins": [
+        "https://bike.yanchen.app"
+      ],
       "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；單人流程已驗證，多人連線未驗證。",
       "image": "assets/taipei-bike.webp"
     },
@@ -68,6 +74,9 @@
       ],
       "status": "live",
       "url": "https://salt.yanchen.app/",
+      "origins": [
+        "https://salt.yanchen.app"
+      ],
       "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；修正中的 PR #1 尚未部署。",
       "image": "assets/sea-salt-paper.webp"
     },
@@ -88,6 +97,9 @@
       ],
       "status": "live",
       "url": "https://ws.yanchen.app/",
+      "origins": [
+        "https://ws.yanchen.app"
+      ],
       "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；牌表為原創試作，修正中的 PR #24 尚未部署。"
     },
     {
@@ -145,6 +157,9 @@
         "對局紀錄"
       ],
       "status": "preparing",
+      "origins": [
+        "https://memory.yanchen.app"
+      ],
       "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署，連線對戰的伺服器尚未部署。"
     },
     {

@@ -201,7 +201,7 @@ export class AccountStore extends DurableObject {
     if (!row) return failure(new AuthError(401, '請先登入。'));
     const key = await this.signingKey();
     const now = Math.floor(Date.now() / 1000);
-    const payload = { iss: issuer, sub: row.id, aud: audience, name: row.name, email: row.email, iat: now, exp: now + TICKET_TTL_SECONDS };
+    const payload = { iss: issuer, sub: row.id, aud: audience, jti: crypto.randomUUID(), name: row.name, email: row.email, iat: now, exp: now + TICKET_TTL_SECONDS };
     return { ok: true, ticket: await signJwt(payload, key.privateJwk, key.kid), expiresIn: TICKET_TTL_SECONDS };
   }
 

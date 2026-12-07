@@ -46,11 +46,27 @@ game.yanchen.app 的遊戲入口：列出所有遊戲，並提供跨 *.yanchen.a
 | POST | `/api/auth/register` | `{name,email,password}` |
 | POST | `/api/auth/login` | `{email,password}` |
 | POST | `/api/auth/logout` | 清除 session |
-| GET | `/api/ticket?aud=<id>` | 5 分鐘 ES256 票證，`aud` 必須是目錄內的遊戲 id |
+| GET | `/api/ticket?aud=<id>` | 5 分鐘 ES256 票證，`aud` 必須是目錄內的遊戲 id，且請求來源必須是該遊戲登記的 `origins`；每張票證帶唯一的 `jti` |
 | POST | `/api/plays` | `{gameId}` 記錄遊玩 |
 | GET | `/.well-known/jwks.json` | 票證公鑰 |
 
-POST 需帶 Origin（同源或 `https://*.yanchen.app`）。Session cookie `yc_game_session`：HttpOnly、Secure、SameSite=Lax、Domain=.yanchen.app。
+Session cookie `yc_game_session`：HttpOnly、Secure、SameSite=Lax、Domain=.yanchen.app。
+
+## 來源白名單
+
+每款遊戲在 `src/games.json` 的 `origins` 登記它的頁面來源（完整 origin，例如 `https://j7.yanchen.app`）。其他 `*.yanchen.app` 子網域（例如可上傳 HTML 的 `html.yanchen.app`）一律不信任。
+
+| 請求 | 允許的來源 |
+|------|-----------|
+| `GET /api/ticket?aud=<id>` | 遊戲 `<id>` 自己的 `origins`；大廳同源（瀏覽器送 `Sec-Fetch-Site: same-origin`）。沒有 Origin 的其他請求回 403 |
+| 其他 API 的 CORS（`Access-Control-Allow-Origin` + credentials） | 所有遊戲 `origins` 的聯集 |
+| POST | 大廳同源或所有遊戲 `origins` 的聯集，否則 403 |
+| 登入後導回（`login.html?return=`） | 大廳同源路徑或已登記的遊戲 origin |
+| `/.well-known/jwks.json` | 任何來源（`*`，公鑰） |
+
+大廳本身跑在 localhost 時，`http://localhost`、`http://127.0.0.1` 的任何埠都視為已登記，供本機開發與各遊戲 CI 使用。
+
+新遊戲上線到自己的子網域時，把該 origin 加進 `origins` 並重新部署大廳，否則 SDK 的 `session()`、`ticket()` 會被瀏覽器擋下。
 
 ## 遊戲接入
 
