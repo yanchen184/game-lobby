@@ -180,7 +180,10 @@
         "1A2B 對戰"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。",
+      "origins": [
+        "https://chess.yanchen.app"
+      ],
+      "statusNote": "整備中：chess.yanchen.app 已上線，密碼帳號雙人對局正式驗收通過；大廳帳號登入要在伺服器把大廳票證換成 Firebase 身分，需 Firebase 付費方案或新增憑證，尚未開通。",
       "image": "assets/chess.webp"
     },
     {
