@@ -229,11 +229,12 @@
         "角色與卡牌",
         "自動戰鬥結算"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://autochess.yanchen.app/",
       "origins": [
         "https://autochess.yanchen.app"
       ],
-      "statusNote": "整備中：autochess.yanchen.app 已部署（Cloudflare Worker），大廳帳號正式環境驗收進行中。",
+      "statusNote": "正式環境實測可玩（2026-12-08：從 game.yanchen.app 登入、伺服器驗大廳票證、兩個大廳帳號同局打完一場、登出；桌機 1440 與手機 390 皆通過）。",
       "image": "assets/auto-chess.webp"
     },
     {
