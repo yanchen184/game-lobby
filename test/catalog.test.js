@@ -26,6 +26,22 @@ test('only live games have a url, and it is https on yanchen.app', () => {
   }
 });
 
+test('game origins are exact https yanchen.app origins and never shared between games', () => {
+  const seen = new Map();
+  for (const game of catalog.games) {
+    for (const origin of game.origins ?? []) {
+      const url = new URL(origin);
+      assert.equal(url.origin, origin, `${game.id}: ${origin} is not a bare origin`);
+      assert.equal(url.protocol, 'https:', `${game.id}: ${origin}`);
+      assert.match(url.hostname, /^[a-z0-9-]+\.yanchen\.app$/, `${game.id}: ${origin}`);
+      assert.notEqual(url.hostname, 'game.yanchen.app', `${game.id}: lobby origin`);
+      assert.ok(!seen.has(origin), `${origin} used by ${seen.get(origin)} and ${game.id}`);
+      seen.set(origin, game.id);
+    }
+    if (game.url) assert.ok(game.origins?.includes(new URL(game.url).origin), `${game.id}: url origin missing from origins`);
+  }
+});
+
 test('every referenced illustration exists', () => {
   for (const game of catalog.games) {
     if (game.image) assert.ok(existsSync(new URL(`../public/${game.image}`, import.meta.url)), `${game.id}: ${game.image}`);

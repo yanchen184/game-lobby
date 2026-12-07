@@ -1,6 +1,6 @@
 // 遊戲王統一登入 SDK。遊戲頁面以 <script type="module"> 載入：
 //   import { session, ticket, loginUrl, logout } from 'https://game.yanchen.app/sdk/yc-game-auth.js';
-// 僅限 https://*.yanchen.app 來源呼叫（伺服器以 CORS 白名單限制）。
+// 僅限 game.yanchen.app 遊戲目錄登記的 origins 呼叫；ticket(gameId) 只發給該遊戲自己的 origins。
 const ORIGIN = new URL(import.meta.url).origin;
 
 async function call(path, options = {}) {
@@ -29,7 +29,7 @@ export function loginUrl(returnTo = location.href) {
   return `${ORIGIN}/login.html?return=${encodeURIComponent(returnTo)}`;
 }
 
-/** 登出所有 yanchen.app 遊戲。 */
+/** 登出大廳帳號（所有遊戲共用同一 session）。 */
 export function logout() {
   return call('/api/auth/logout', { method: 'POST' });
 }

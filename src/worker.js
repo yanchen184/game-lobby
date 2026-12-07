@@ -1,12 +1,14 @@
 import catalog from './games.json';
 import { AccountStore, SESSION_TTL_SECONDS } from './account-store.js';
-import { isAllowedOrigin } from './validate.js';
+import { createOriginPolicy } from './validate.js';
+import { corsHeaders, isAllowedPost, mayIssueTicket } from './cors.js';
 
 export { AccountStore };
 
 const COOKIE_NAME = 'yc_game_session';
 const GAME_IDS = new Set(catalog.games.map((g) => g.id));
 const MAX_BODY_BYTES = 4096;
+const ORIGINS = createOriginPolicy(catalog.games);
 
 function readCookie(request, name) {
   const header = request.headers.get('Cookie') ?? '';
@@ -20,19 +22,6 @@ function readCookie(request, name) {
 function sessionCookie(url, token, maxAge) {
   const domain = url.hostname.endsWith('yanchen.app') ? '; Domain=.yanchen.app' : '';
   return `${COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}${domain}`;
-}
-
-function corsHeaders(request, url) {
-  const origin = request.headers.get('Origin');
-  if (!origin || origin === url.origin || !isAllowedOrigin(origin, url.hostname)) return {};
-  return {
-    'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Credentials': 'true',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '600',
-    Vary: 'Origin',
-  };
 }
 
 function json(body, status, extraHeaders = {}) {
@@ -66,12 +55,11 @@ function fromResult(result, cors, extraHeaders = {}) {
 }
 
 async function handleApi(request, env, url) {
-  const cors = corsHeaders(request, url);
+  const cors = corsHeaders(request, url, ORIGINS);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
-  const origin = request.headers.get('Origin');
-  if (request.method === 'POST' && origin !== url.origin && !isAllowedOrigin(origin, url.hostname)) {
-    return json({ error: '不允許的來源。' }, 403);
+  if (request.method === 'POST' && !isAllowedPost(request, url, ORIGINS)) {
+    return json({ error: '不允許的來源。' }, 403, cors);
   }
 
   const token = readCookie(request, COOKIE_NAME);
@@ -100,6 +88,7 @@ async function handleApi(request, env, url) {
     case 'GET /api/ticket': {
       const audience = url.searchParams.get('aud');
       if (!GAME_IDS.has(audience)) return json({ error: '未知的遊戲。' }, 400, cors);
+      if (!mayIssueTicket(request, url, audience, ORIGINS)) return json({ error: '不允許的來源。' }, 403, cors);
       return fromResult(await accounts.ticket(token, audience, url.origin), cors);
     }
     case 'POST /api/plays': {

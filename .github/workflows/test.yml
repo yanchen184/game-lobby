@@ -14,3 +14,33 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+  worker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start Worker (local rules and production host rules)
+        run: |
+          npx wrangler dev --port 8787 --local-upstream localhost:8787 --persist-to .wrangler/local > wrangler-local.log 2>&1 &
+          npx wrangler dev --port 8788 --local-upstream game.yanchen.app --persist-to .wrangler/prod > wrangler-prod.log 2>&1 &
+          for port in 8787 8788; do
+            for i in $(seq 1 60); do curl -sf "http://localhost:$port/api/games" > /dev/null && break; sleep 2; done
+            curl -sf "http://localhost:$port/api/games" > /dev/null
+          done
+      - name: Origin allowlist against production host rules
+        run: BASE_URL=http://localhost:8788 SHOT_DIR=ci-evidence node scripts/origin-check.mjs
+      - name: Browser happy flow
+        run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence npm run test:e2e
+      - if: always()
+        run: cp wrangler-*.log ci-evidence/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-evidence
+          path: ci-evidence
+          retention-days: 14
