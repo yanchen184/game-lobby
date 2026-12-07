@@ -13,6 +13,7 @@ const catalog = JSON.parse(await readFile(new URL('../src/games.json', import.me
 const games = Array.isArray(catalog) ? catalog : catalog.games;
 const total = games.length;
 const liveTotal = games.filter((g) => g.status === 'live').length;
+const preparing = games.find((g) => g.status !== 'live');
 
 function step(name, ok, detail = '') {
   results.push({ name, ok, detail });
@@ -49,13 +50,15 @@ try {
   await page.screenshot({ path: `${OUT}/03-filter-card.png` });
   await page.getByRole('button', { name: '全部', exact: true }).click();
 
-  await page.locator('.card[data-id="love-letter"] .card-title button').click();
-  await page.waitForSelector('#detail[open]');
-  await settle(page);
-  const detailText = await page.locator('#detail').innerText();
-  step('詳情顯示整備中且無開始按鈕', /整備中/.test(detailText) && (await page.locator('#detail a.btn-play').count()) === 0);
-  await page.screenshot({ path: `${OUT}/04-detail-preparing.png` });
-  await page.locator('#detail-close').click();
+  if (preparing) {
+    await page.locator(`.card[data-id="${preparing.id}"] .card-title button`).click();
+    await page.waitForSelector('#detail[open]');
+    await settle(page);
+    const detailText = await page.locator('#detail').innerText();
+    step(`詳情顯示整備中且無開始按鈕（${preparing.name}）`, /整備中/.test(detailText) && (await page.locator('#detail a.btn-play').count()) === 0);
+    await page.screenshot({ path: `${OUT}/04-detail-preparing.png` });
+    await page.locator('#detail-close').click();
+  }
 
   await page.getByRole('link', { name: '登入' }).click();
   await page.getByRole('tab', { name: '註冊' }).click();
