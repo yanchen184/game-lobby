@@ -1,0 +1,22 @@
+name = "game-lobby"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "game.yanchen.app", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/.well-known/*"]
+
+[[durable_objects.bindings]]
+name = "ACCOUNTS"
+class_name = "AccountStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AccountStore"]
+
+[observability]
+enabled = true

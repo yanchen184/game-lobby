@@ -1,0 +1,50 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  worker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start Worker (local rules and production host rules)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          mkdir -p ci-evidence
+          common="--local --ip localhost --show-interactive-dev-session=false"
+          npx wrangler dev $common --port 8787 --inspector-port 9229 --infer-origin-from-routes=false --upstream-protocol http --persist-to .wrangler/local > ci-evidence/wrangler-local.log 2>&1 &
+          npx wrangler dev $common --port 8788 --inspector-port 9230 --persist-to .wrangler/prod > ci-evidence/wrangler-prod.log 2>&1 &
+          for port in 8787 8788; do
+            for i in $(seq 1 60); do curl -sf "http://localhost:$port/api/games" > /dev/null && break; sleep 2; done
+            curl -sf "http://localhost:$port/api/games" > /dev/null || { tail -50 ci-evidence/wrangler-*.log; exit 1; }
+          done
+      - name: Origin allowlist against production host rules
+        run: BASE_URL=http://localhost:8788 SHOT_DIR=ci-evidence node scripts/origin-check.mjs
+      - name: Browser happy flow
+        run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence npm run test:e2e
+      - name: Login return URL stays on lobby or registered games
+        run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence node scripts/return-check.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-evidence
+          path: ci-evidence
+          retention-days: 14

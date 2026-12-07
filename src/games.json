@@ -1,0 +1,309 @@
+{
+  "checkedAt": "2026-12-06",
+  "categories": [
+    "對戰",
+    "派對",
+    "卡牌",
+    "策略",
+    "棋類",
+    "其他"
+  ],
+  "games": [
+    {
+      "id": "j7",
+      "name": "戰旗 J7 Reborn",
+      "categories": [
+        "策略",
+        "卡牌",
+        "對戰"
+      ],
+      "players": "1 人（對電腦）",
+      "summary": "在 4×3 戰場排兵布陣的武將卡牌對戰。",
+      "gameplay": "每回合排好 3 張行動卡送出，電腦同時給出 3 張計畫後一起結算；分出勝負後累積經驗與戰績。",
+      "features": [
+        "4×3 盤面與面向規則",
+        "武將數值與被動技能",
+        "經驗、戰績與存檔"
+      ],
+      "status": "live",
+      "url": "https://j7.yanchen.app/",
+      "origins": [
+        "https://j7.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）。",
+      "image": "assets/j7.webp",
+      "imageNote": "概念插畫，尚未核對是否符合遊戲美術。"
+    },
+    {
+      "id": "taipei-bike",
+      "name": "台北狂騎",
+      "categories": [
+        "對戰",
+        "其他"
+      ],
+      "players": "1–6 人（房主可加 0–5 台電腦）",
+      "summary": "在台北街頭競速的 3D 自行車遊戲。",
+      "gameplay": "每局隨機路線，選手之間會互相碰撞，沒有道具；另有台北東區路網可以自由騎車。",
+      "features": [
+        "3D 台北街景",
+        "電腦對手",
+        "自由騎車與商店"
+      ],
+      "status": "live",
+      "url": "https://bike.yanchen.app/",
+      "origins": [
+        "https://bike.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；單人流程已驗證，多人連線未驗證。",
+      "image": "assets/taipei-bike.webp"
+    },
+    {
+      "id": "sea-salt-paper",
+      "name": "海鹽與紙",
+      "categories": [
+        "卡牌",
+        "派對"
+      ],
+      "players": "2–4 人（可加電腦玩家）",
+      "summary": "收集海洋卡牌、打出雙牌組合的紙藝卡牌遊戲。",
+      "gameplay": "輪流取牌，湊成雙牌組合打出效果；分數足夠時宣告結束本輪，再依規則計分。",
+      "features": [
+        "線上房間與斷線重連",
+        "電腦玩家代打",
+        "紙藝美術主題"
+      ],
+      "status": "live",
+      "url": "https://salt.yanchen.app/",
+      "origins": [
+        "https://salt.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；修正中的 PR #1 尚未部署。",
+      "image": "assets/sea-salt-paper.webp"
+    },
+    {
+      "id": "cheaty-mages",
+      "name": "詐賭巫師",
+      "categories": [
+        "派對",
+        "卡牌"
+      ],
+      "players": "2–4 人（建議 3–4 人，可加電腦玩家）",
+      "summary": "暗中押注鬥士、再用咒語操縱比賽的巫師賭局。",
+      "gameplay": "秘密押注五位鬥士中的一位，輪流對鬥士或玩家施放咒語；比賽結束後依魔力判定勝者並發放賞金。",
+      "features": [
+        "秘密下注",
+        "電腦玩家",
+        "斷線保留席位"
+      ],
+      "status": "live",
+      "url": "https://ws.yanchen.app/",
+      "origins": [
+        "https://ws.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；牌表為原創試作，修正中的 PR #24 尚未部署。"
+    },
+    {
+      "id": "vale",
+      "name": "永恆山谷",
+      "categories": [
+        "卡牌",
+        "策略"
+      ],
+      "players": "2–4 人線上",
+      "summary": "選牌召喚魔獸、累積分數的奇幻卡牌遊戲。",
+      "gameplay": "每回合輪流選牌，再決定召喚、出售或保留；魔獸效果結算後計分，最後分數最高者獲勝。",
+      "features": [
+        "70 張基本牌自動效果",
+        "神器擴充模式",
+        "線上房間"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，伺服器模式需要 Firebase 付費方案。",
+      "image": "assets/vale.webp",
+      "imageNote": "概念插畫。"
+    },
+    {
+      "id": "love-letter",
+      "name": "情書",
+      "categories": [
+        "卡牌",
+        "派對"
+      ],
+      "players": "2–4 人線上",
+      "summary": "推理身分、把情書送到公主手中的卡牌遊戲。",
+      "gameplay": "每回合抽一張、打出一張，用卡牌效果猜測、比較或淘汰對手；撐到最後或手牌最大的人贏得本輪。",
+      "features": [
+        "線上大廳與等待室",
+        "回合自動判定",
+        "結算畫面"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，伺服器寫入需要 Firebase 付費方案。",
+      "image": "assets/love-letter.webp"
+    },
+    {
+      "id": "memory",
+      "name": "記憶翻牌",
+      "categories": [
+        "派對",
+        "其他"
+      ],
+      "players": "1 人對電腦，或 2 人同機／連線",
+      "summary": "考驗記憶力的翻牌配對對戰。",
+      "gameplay": "輪流翻開兩張牌，配對成功得分並繼續翻；全部配完後分數高者獲勝。",
+      "features": [
+        "電腦對手",
+        "同機雙人",
+        "對局紀錄"
+      ],
+      "status": "preparing",
+      "origins": [
+        "https://memory.yanchen.app"
+      ],
+      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署，連線對戰的伺服器尚未部署。"
+    },
+    {
+      "id": "chess",
+      "name": "西洋棋",
+      "categories": [
+        "棋類",
+        "對戰"
+      ],
+      "players": "2 人線上",
+      "summary": "完整規則的線上西洋棋，另含 1A2B 猜數字對戰。",
+      "gameplay": "兩位玩家線上對弈，支援易位、過路兵與升變，自動判定將死、逼和、子力不足、50 步與三次重複。",
+      "features": [
+        "完整走法規則",
+        "自動終局判定",
+        "1A2B 對戰"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。"
+    },
+    {
+      "id": "reversi",
+      "name": "黑白棋",
+      "categories": [
+        "棋類",
+        "對戰"
+      ],
+      "players": "1 人對電腦（多種難度），或 2 人同機",
+      "summary": "夾住並翻轉對手棋子的經典黑白棋。",
+      "gameplay": "黑白輪流落子，夾住的對手棋子全部翻面；雙方都無子可下時，棋子多的一方獲勝。",
+      "features": [
+        "多種電腦難度",
+        "同機雙人",
+        "自動判定合法步"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署。"
+    },
+    {
+      "id": "auto-chess",
+      "name": "自走棋",
+      "categories": [
+        "策略",
+        "對戰"
+      ],
+      "players": "2 人線上",
+      "summary": "布陣後自動交戰的雙人自走棋。",
+      "gameplay": "兩位玩家選擇角色與卡牌布陣，回合結算時部隊自動交戰，依結果判定勝負。",
+      "features": [
+        "雙人線上對局",
+        "角色與卡牌",
+        "自動戰鬥結算"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，雲端函式需要 Firebase 付費方案。"
+    },
+    {
+      "id": "spire",
+      "name": "殺戮尖塔",
+      "categories": [
+        "卡牌",
+        "策略"
+      ],
+      "players": "1 人",
+      "summary": "選角後一路戰鬥向上的牌組構築冒險。",
+      "gameplay": "選擇角色後進入戰鬥，出牌攻擊與格擋、管理能量與充能球，擊敗敵人繼續前進。",
+      "features": [
+        "牌組構築",
+        "格擋與充能球",
+        "勝敗結算"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #3 檢查通過但未部署。"
+    },
+    {
+      "id": "ball-sort",
+      "name": "倒球",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "把同色球倒進同一支試管的益智關卡。",
+      "gameplay": "每次把試管最上方的球倒到另一支試管，只能疊在同色球上或倒進空管；所有試管都同色即過關。",
+      "features": [
+        "關卡出題",
+        "存檔續玩",
+        "結算紀錄"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #4 未部署，正式版本（v1 或 v2）未確認。"
+    },
+    {
+      "id": "blackjack",
+      "name": "21 點",
+      "categories": [
+        "卡牌",
+        "對戰"
+      ],
+      "players": "單人或多人同桌（上限未確認）",
+      "summary": "和莊家比點數的線上 21 點，含餘額與戰績。",
+      "gameplay": "開房下注後輪流要牌或停牌，莊家依規則補牌，最後比點數結算賠付。",
+      "features": [
+        "Google 登入",
+        "餘額與戰績",
+        "多人同桌"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；修正中的 PR #1 未部署，後端主機沒有部署權限。"
+    },
+    {
+      "id": "cycling-strategy",
+      "name": "自行車策略",
+      "categories": [
+        "策略",
+        "對戰"
+      ],
+      "players": "2–4 人",
+      "summary": "在賽道上輪流行動、搶先衝線的自行車賽策略遊戲。",
+      "gameplay": "玩家沿賽道輪流選擇行動推進車手，先抵達終點者獲勝。",
+      "features": [
+        "2–4 人同局",
+        "賽道與終局判定",
+        "再玩一次"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；畫面上的電腦對手開關目前沒有作用。"
+    },
+    {
+      "id": "cycling-tactics",
+      "name": "風馳電掣",
+      "categories": [
+        "策略",
+        "卡牌"
+      ],
+      "players": "2–4 人",
+      "summary": "各選一種車手、搶先抵達終點的自行車競速遊戲。",
+      "gameplay": "每位玩家選擇一種車手，在賽道上輪流行動，先抵達終點者獲勝。",
+      "features": [
+        "車手選角",
+        "電腦行動",
+        "賽道競速"
+      ],
+      "status": "preparing",
+      "statusNote": "尚未上線；網站入口還沒接上遊戲畫面。與「自行車策略」是不同專案。"
+    }
+  ]
+}
