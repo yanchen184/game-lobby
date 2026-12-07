@@ -118,11 +118,12 @@
         "神器擴充模式",
         "線上房間"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://vale.yanchen.app/",
       "origins": [
         "https://vale.yanchen.app"
       ],
-      "statusNote": "對局伺服器改到 Cloudflare Worker，正式環境驗收中。",
+      "statusNote": "正式環境實測可玩（2026-12-08：兩個大廳帳號在同一房間完成首輪選牌、出售與結算，桌機 1440 與手機 390，兩人皆成功登出）。",
       "image": "assets/vale.webp",
       "imageNote": "概念插畫。"
     },
