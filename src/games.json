@@ -330,11 +330,12 @@
         "破風、體力與天氣",
         "大廳帳號戰績"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://cycling.yanchen.app/",
       "origins": [
         "https://cycling.yanchen.app"
       ],
-      "statusNote": "正式環境驗收中。與「自行車策略」是不同專案。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、打完一場、重新整理後戰績保留、登出；桌機與手機皆通過）。與「自行車策略」是不同專案。",
       "image": "assets/cycling-tactics.webp"
     }
   ]
