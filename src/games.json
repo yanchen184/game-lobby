@@ -119,7 +119,10 @@
         "線上房間"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，伺服器模式需要 Firebase 付費方案。",
+      "origins": [
+        "https://vale.yanchen.app"
+      ],
+      "statusNote": "對局伺服器改到 Cloudflare Worker，正式環境驗收中。",
       "image": "assets/vale.webp",
       "imageNote": "概念插畫。"
     },
