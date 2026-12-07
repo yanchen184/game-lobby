@@ -158,13 +158,15 @@
       "features": [
         "電腦對手",
         "同機雙人",
+        "連線對戰（大廳帳號）",
         "對局紀錄"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://memory.yanchen.app/",
       "origins": [
         "https://memory.yanchen.app"
       ],
-      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署，連線對戰的伺服器尚未部署。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、伺服器驗證身分、兩個大廳帳號同房打完一局、登出；桌機與手機皆通過）。",
       "image": "assets/memory.webp"
     },
     {
