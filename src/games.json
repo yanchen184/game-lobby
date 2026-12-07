@@ -242,11 +242,12 @@
         "格擋與充能球",
         "勝敗結算"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://spire.yanchen.app/",
       "origins": [
         "https://spire.yanchen.app"
       ],
-      "statusNote": "尚未上線；spire.yanchen.app 部署中，正式環境驗收通過前不開放。",
+      "statusNote": "正式環境實測可玩（2026-12-07：大廳登入、身分、打完一局、登出；桌機與手機皆通過）。",
       "image": "assets/spire.webp"
     },
     {
