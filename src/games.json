@@ -267,11 +267,12 @@
         "存檔續玩",
         "結算紀錄"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://ballsort.yanchen.app/",
       "origins": [
         "https://ballsort.yanchen.app"
       ],
-      "statusNote": "部署到 ballsort.yanchen.app，正式環境驗收中（大廳登入、完整一局、登出）。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、完整一局入門、登出；桌機與手機皆通過）。",
       "image": "assets/ball-sort.webp"
     },
     {
