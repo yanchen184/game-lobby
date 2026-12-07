@@ -187,11 +187,12 @@
         "自動終局判定",
         "1A2B 對戰"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://chess.yanchen.app/",
       "origins": [
         "https://chess.yanchen.app"
       ],
-      "statusNote": "整備中：chess.yanchen.app 已上線，密碼帳號雙人對局正式驗收通過；大廳帳號登入要在伺服器把大廳票證換成 Firebase 身分，需 Firebase 付費方案或新增憑證，尚未開通。",
+      "statusNote": "正式站驗收通過（2026-12-08）。兩個大廳帳號登入同局並下到將死，已驗證桌機 1440 與手機 390。",
       "image": "assets/chess.webp"
     },
     {
