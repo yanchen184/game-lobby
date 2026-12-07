@@ -281,16 +281,19 @@
         "卡牌",
         "對戰"
       ],
-      "players": "單人或多人同桌（上限未確認）",
+      "players": "1–5 人同桌對莊家",
       "summary": "和莊家比點數的線上 21 點，含餘額與戰績。",
-      "gameplay": "開房下注後輪流要牌或停牌，莊家依規則補牌，最後比點數結算賠付。",
+      "gameplay": "房主開局後每人下注 10–500 元，輪流要牌、停牌或加倍，莊家補到 17 點以上再比點數結算。",
       "features": [
-        "Google 登入",
+        "大廳帳號登入",
         "餘額與戰績",
-        "多人同桌"
+        "多人同桌與斷線重連"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，後端主機沒有部署權限。",
+      "origins": [
+        "https://blackjack.yanchen.app"
+      ],
+      "statusNote": "已部署到 blackjack.yanchen.app，正式站驗收中。",
       "image": "assets/blackjack.webp"
     },
     {
