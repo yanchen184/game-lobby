@@ -46,7 +46,7 @@ game.yanchen.app 的遊戲入口：列出所有遊戲，並提供跨 *.yanchen.a
 | POST | `/api/auth/register` | `{name,email,password}` |
 | POST | `/api/auth/login` | `{email,password}` |
 | POST | `/api/auth/logout` | 清除 session |
-| GET | `/api/ticket?aud=<id>` | 5 分鐘 ES256 票證，`aud` 必須是目錄內的遊戲 id，且請求來源必須是該遊戲登記的 `origins` |
+| GET | `/api/ticket?aud=<id>` | 5 分鐘 ES256 票證，`aud` 必須是目錄內的遊戲 id，且請求來源必須是該遊戲登記的 `origins`；每張票證帶唯一的 `jti` |
 | POST | `/api/plays` | `{gameId}` 記錄遊玩 |
 | GET | `/.well-known/jwks.json` | 票證公鑰 |
 

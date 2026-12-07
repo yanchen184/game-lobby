@@ -26,7 +26,7 @@
 
 1. 遊戲前端部署到自己的 `*.yanchen.app` 子網域，並把該 origin 加進大廳 `src/games.json` 的 `origins`（部署大廳後生效）。
 2. 遊戲前端載入 `https://game.yanchen.app/sdk/yc-game-auth.js`，`session()` 判斷是否登入，`ticket('<id>')` 取票證。
-3. 票證送到遊戲自己的伺服器，用 JWKS 驗 ES256 簽章，檢查 `iss=https://game.yanchen.app`、`aud` 含遊戲 id、`exp`。
+3. 票證送到遊戲自己的伺服器，用 JWKS 驗 ES256 簽章，檢查 `iss=https://game.yanchen.app`、`aud` 含遊戲 id、`exp`；要一次性消耗時以 `jti` 記錄已用過的票證。
 4. 伺服器以 `sub` 當帳號 id、`name` 當顯示名稱；驗證失敗回 401。
 5. 登出呼叫 SDK `logout()`，會清掉大廳 session，所有遊戲同時登出。
 
@@ -35,3 +35,11 @@
 ## 插畫
 
 `assets/` 已有 5 款插畫（戰旗 J7、台北狂騎、海鹽與紙、永恆山谷、情書），其餘 10 款以「插畫製作中」佔位。戰旗 J7 插畫未核對是否符合遊戲美術。見 `docs/pixel-match/README.md`。
+
+## 相容性紀錄（2026-12-07，來源白名單與 jti）
+
+| 遊戲 | 狀況 |
+|---|---|
+| J7 | 只從 `https://j7.yanchen.app` 取票，已登記。一次性消耗（j7-reborn#2，commit `6254130`）有 `jti` 時以 `sha256("jti:"+jti)` 為一次性編號，沒有時退回 payload 雜湊；J7 端不用改程式。J7 本機 roundtrip 是 localhost:5180 對大廳 localhost:8787，仍可取票。 |
+| 情書、21 點 | 尚無網域，未登記。CI 用 localhost 大廳，不受影響。兩邊文件寫「大廳已信任 `*.yanchen.app`」已不成立，上線前要在 `src/games.json` 登記 origin 並重新部署大廳。 |
+| 記憶翻牌 | 已登記 `https://memory.yanchen.app`，DNS 尚未建立。 |

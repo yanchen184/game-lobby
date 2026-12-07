@@ -83,6 +83,9 @@ for (const [gameId, origin] of Object.entries(GAMES)) {
 step('Worker 以正式網域規則執行', issuer === 'https://game.yanchen.app' || issuer === 'http://game.yanchen.app', `iss=${issuer}`);
 
 const good = (await call('/api/ticket?aud=j7', { origin: GAMES.j7, cookie })).json.ticket;
+const again = (await call('/api/ticket?aud=j7', { origin: GAMES.j7, cookie })).json.ticket;
+const jtiOf = (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url')).jti;
+step('每張票證有不同的 jti（供遊戲伺服器一次性消耗）', typeof jtiOf(good) === 'string' && jtiOf(good).length > 0 && jtiOf(good) !== jtiOf(again), `jti=${jtiOf(good)} / ${jtiOf(again)}`);
 const [h, p, s] = good.split('.');
 const forged = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(p, 'base64url')), aud: 'cheaty-mages' })).toString('base64url');
 step('竄改 aud 的票證驗不過', verifyTicket(`${h}.${forged}.${s}`, jwks).ok === false);
