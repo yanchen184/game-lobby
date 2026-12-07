@@ -237,7 +237,10 @@
         "勝敗結算"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #3 檢查通過但未部署。",
+      "origins": [
+        "https://spire.yanchen.app"
+      ],
+      "statusNote": "尚未上線；spire.yanchen.app 部署中，正式環境驗收通過前不開放。",
       "image": "assets/spire.webp"
     },
     {
