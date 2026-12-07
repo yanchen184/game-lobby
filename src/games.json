@@ -204,11 +204,12 @@
         "同機雙人",
         "自動判定合法步"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://reversi.yanchen.app/",
       "origins": [
         "https://reversi.yanchen.app"
       ],
-      "statusNote": "reversi.yanchen.app 已部署（yanchen184/react-reversi-game#3），正式站驗收中。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、點卡片以大廳身分進入、打完一局、登出；桌機 1440 與手機 390 皆通過）。",
       "image": "assets/reversi.webp"
     },
     {

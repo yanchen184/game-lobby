@@ -14,7 +14,7 @@
 | 情書 | `love-letter` | love.yanchen.app（Cloudflare Worker） | `https://love.yanchen.app` | 已實作並合併（yanchen184/board-game-love-letter#2、#3），後端未部署 | `lobbyLogin` 等 Cloud Functions 需 Firebase `love-letter-84713` 升級 Blaze 後部署，之後做正式站驗收 |
 | 記憶翻牌 | `memory` | GitHub Pages＋Railway 對戰伺服器（舊版，未含帳號） | `https://memory.yanchen.app`（規劃網域，DNS 尚未建立） | 已實作，未合併、未部署 | yanchen184/memory-battle#2；本機 round-trip 14/14（該 repo `docs/lobby-sso.md`）。前端不在 *.yanchen.app，登入後無法導回遊戲；未以帳號去重座位、重連不認帳號 |
 | 西洋棋 | `chess` | — | — | 未上線 | 同上 |
-| 黑白棋 | `reversi` | reversi.yanchen.app（Cloudflare Worker） | `https://reversi.yanchen.app` | 已合併並部署（yanchen184/react-reversi-game#3），正式站驗收中 | 本機 round-trip 桌機、手機 2/2（該 repo `docs/lobby-sso.md`） |
+| 黑白棋 | `reversi` | reversi.yanchen.app（Cloudflare Worker） | `https://reversi.yanchen.app` | 已接入並上線（yanchen184/react-reversi-game#3、#4） | 正式站驗收桌機 1440、手機 390 2/2：大廳登入、點卡片以大廳身分進入、打完一局、登出（該 repo `docs/lobby-sso.md`） |
 | 自走棋 | `auto-chess` | — | — | 未上線 | 同上 |
 | 殺戮尖塔 | `spire` | — | — | 未上線 | 同上 |
 | 倒球 | `ball-sort` | — | — | 未上線 | 同上 |
