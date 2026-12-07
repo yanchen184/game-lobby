@@ -293,11 +293,12 @@
         "餘額與戰績",
         "多人同桌與斷線重連"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://blackjack.yanchen.app/",
       "origins": [
         "https://blackjack.yanchen.app"
       ],
-      "statusNote": "已部署到 blackjack.yanchen.app，正式站驗收中。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳帳號登入、身分正確、兩個帳號同桌打完一局、餘額寫入、登出；桌機 1440 與手機 390 皆通過）。",
       "image": "assets/blackjack.webp"
     },
     {
