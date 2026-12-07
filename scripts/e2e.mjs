@@ -16,7 +16,7 @@ function step(name, ok, detail = '') {
   if (!ok) process.exitCode = 1;
 }
 
-const settle = (p) => p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+const settle = (p) => p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
