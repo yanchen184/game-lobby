@@ -141,11 +141,12 @@
         "回合自動判定",
         "結算畫面"
       ],
+      "status": "live",
+      "url": "https://love.yanchen.app/",
       "origins": [
         "https://love.yanchen.app"
       ],
-      "status": "preparing",
-      "statusNote": "前端已部署到 love.yanchen.app；房間與出牌都走 Firebase Cloud Functions，專案尚未升級 Blaze 付費方案，後端還沒部署，暫時不能玩。",
+      "statusNote": "對局伺服器在 Cloudflare Worker，只接受大廳帳號；2026-12-08 正式環境兩個大廳帳號同局打完一場（桌機 1440、手機 390）。",
       "image": "assets/love-letter.webp"
     },
     {
