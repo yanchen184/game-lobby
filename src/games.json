@@ -138,8 +138,11 @@
         "回合自動判定",
         "結算畫面"
       ],
+      "origins": [
+        "https://love.yanchen.app"
+      ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 未部署，伺服器寫入需要 Firebase 付費方案。",
+      "statusNote": "前端已部署到 love.yanchen.app；房間與出牌都走 Firebase Cloud Functions，專案尚未升級 Blaze 付費方案，後端還沒部署，暫時不能玩。",
       "image": "assets/love-letter.webp"
     },
     {
