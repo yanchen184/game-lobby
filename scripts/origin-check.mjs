@@ -1,5 +1,5 @@
 // 對真實 Worker 驗證票證端點與 CORS 的來源白名單。
-// 用法：`npx wrangler dev --port 8788 --local-upstream game.yanchen.app` 讓 Worker 以正式網域規則執行，
+// 用法：`npx wrangler dev --local --port 8788 --inspector-port 9230`（沿用 wrangler.toml 的 game.yanchen.app 路由），Worker 以正式網域規則執行，
 // 再 `BASE_URL=http://localhost:8788 node scripts/origin-check.mjs`。
 import { mkdir, writeFile } from 'node:fs/promises';
 import { verifyTicket } from './ticket.mjs';

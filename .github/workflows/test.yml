@@ -25,19 +25,21 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Start Worker (local rules and production host rules)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
         run: |
-          npx wrangler dev --port 8787 --local-upstream localhost:8787 --persist-to .wrangler/local > wrangler-local.log 2>&1 &
-          npx wrangler dev --port 8788 --local-upstream game.yanchen.app --persist-to .wrangler/prod > wrangler-prod.log 2>&1 &
+          mkdir -p ci-evidence
+          common="--local --ip localhost --show-interactive-dev-session=false"
+          npx wrangler dev $common --port 8787 --inspector-port 9229 --infer-origin-from-routes=false --upstream-protocol http --persist-to .wrangler/local > ci-evidence/wrangler-local.log 2>&1 &
+          npx wrangler dev $common --port 8788 --inspector-port 9230 --persist-to .wrangler/prod > ci-evidence/wrangler-prod.log 2>&1 &
           for port in 8787 8788; do
             for i in $(seq 1 60); do curl -sf "http://localhost:$port/api/games" > /dev/null && break; sleep 2; done
-            curl -sf "http://localhost:$port/api/games" > /dev/null
+            curl -sf "http://localhost:$port/api/games" > /dev/null || { tail -50 ci-evidence/wrangler-*.log; exit 1; }
           done
       - name: Origin allowlist against production host rules
         run: BASE_URL=http://localhost:8788 SHOT_DIR=ci-evidence node scripts/origin-check.mjs
       - name: Browser happy flow
         run: BASE_URL=http://localhost:8787 SHOT_DIR=ci-evidence npm run test:e2e
-      - if: always()
-        run: cp wrangler-*.log ci-evidence/ 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
