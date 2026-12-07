@@ -19,7 +19,7 @@
 | 殺戮尖塔 | `spire` | — | — | 未上線 | 同上 |
 | 倒球 | `ball-sort` | — | — | 未上線 | 同上 |
 | 21 點 | `blackjack` | blackjack.yanchen.app（Cloudflare Worker） | `https://blackjack.yanchen.app` | 已部署，正式環境驗收中 | yanchen184/blackjack-game#3；同一支 Worker 服務前端、`/api/blackjack/*` 與 `/ws/blackjack`，票證 `jti` 只能用一次 |
-| 自行車策略 | `cycling-strategy` | cycling-strategy.yanchen.app（`/#lobby` 是大廳帳號模式） | `https://cycling-strategy.yanchen.app` | 已部署，正式環境驗收中 | yanchen184/cycling-strategy-game；同一支 Worker 服務前端與 `/api/*`，每個帳號一個 Durable Object，票證 `jti` 只能用一次 |
+| 自行車策略 | `cycling-strategy` | cycling-strategy.yanchen.app | `https://cycling-strategy.yanchen.app` | 已上線，2026-12-08 正式環境驗收通過 | yanchen184/cycling-strategy-game；同一支 Worker 服務前端與 `/api/*`，每個帳號一個 Durable Object，票證 `jti` 只能用一次 |
 | 風馳電掣 | `cycling-tactics` | — | — | 未上線 | 同上 |
 
 ## 接入步驟（以詐賭巫師為範本）

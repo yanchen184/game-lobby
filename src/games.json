@@ -311,11 +311,12 @@
         "電腦對手",
         "大廳帳號戰績"
       ],
-      "status": "preparing",
+      "status": "live",
+      "url": "https://cycling-strategy.yanchen.app/",
       "origins": [
         "https://cycling-strategy.yanchen.app"
       ],
-      "statusNote": "上線驗收中（2026-12-07）：遊戲已部署，正式環境登入與完整比賽尚未驗完。",
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、遊戲顯示大廳暱稱、1 人對 2 位電腦打完一場、登出；桌機 1440 與手機 390 皆通過）。",
       "image": "assets/cycling-strategy.webp"
     },
     {
