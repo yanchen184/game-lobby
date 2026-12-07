@@ -205,7 +205,10 @@
         "自動判定合法步"
       ],
       "status": "preparing",
-      "statusNote": "尚未上線；修正中的 PR #1 檢查通過但未部署。",
+      "origins": [
+        "https://reversi.yanchen.app"
+      ],
+      "statusNote": "reversi.yanchen.app 已部署（yanchen184/react-reversi-game#3），正式站驗收中。",
       "image": "assets/reversi.webp"
     },
     {
