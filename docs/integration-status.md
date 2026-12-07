@@ -18,7 +18,7 @@
 | 自走棋 | `auto-chess` | — | — | 未上線 | 同上 |
 | 殺戮尖塔 | `spire` | — | — | 未上線 | 同上 |
 | 倒球 | `ball-sort` | — | — | 未上線 | 同上 |
-| 21 點 | `blackjack` | blackjack.yanchen.app（Cloudflare Worker） | `https://blackjack.yanchen.app` | 已部署，正式環境驗收中 | yanchen184/blackjack-game#3；同一支 Worker 服務前端、`/api/blackjack/*` 與 `/ws/blackjack`，票證 `jti` 只能用一次 |
+| 21 點 | `blackjack` | blackjack.yanchen.app（Cloudflare Worker） | `https://blackjack.yanchen.app` | 已上線，正式環境實測可玩（2026-12-08） | yanchen184/blackjack-game#3；同一支 Worker 服務前端、`/api/blackjack/*` 與 `/ws/blackjack`，票證 `jti` 只能用一次 |
 | 自行車策略 | `cycling-strategy` | cycling-strategy.yanchen.app | `https://cycling-strategy.yanchen.app` | 已上線，2026-12-08 正式環境驗收通過 | yanchen184/cycling-strategy-game；同一支 Worker 服務前端與 `/api/*`，每個帳號一個 Durable Object，票證 `jti` 只能用一次 |
 | 風馳電掣 | `cycling-tactics` | — | — | 未上線 | 同上 |
 
@@ -41,5 +41,5 @@
 | 遊戲 | 狀況 |
 |---|---|
 | J7 | 只從 `https://j7.yanchen.app` 取票，已登記。一次性消耗（j7-reborn#2，commit `6254130`）有 `jti` 時以 `sha256("jti:"+jti)` 為一次性編號，沒有時退回 payload 雜湊；J7 端不用改程式。J7 本機 roundtrip 是 localhost:5180 對大廳 localhost:8787，仍可取票。 |
-| 21 點 | 已登記 `https://blackjack.yanchen.app`。CI 用 localhost 大廳，不受影響。 |
+| 21 點 | 已登記 `https://blackjack.yanchen.app`，卡片連到 `https://blackjack.yanchen.app/`。CI 用 localhost 大廳，不受影響。 |
 | 記憶翻牌 | 已登記 `https://memory.yanchen.app`，DNS 尚未建立。 |
