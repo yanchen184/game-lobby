@@ -56,6 +56,7 @@ button, input { font: inherit; }
 .btn-gold svg { width: 18px; height: 18px; }
 .account-button { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid rgba(248, 231, 185, 0.35); background: transparent; color: inherit; cursor: pointer; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #2b2210; font-weight: 800; }
+.avatar svg { width: 18px; height: 18px; }
 .account-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; padding: 8px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: var(--shadow); transform-origin: top right; }
 .account-menu[hidden] { display: none; }
 .account-menu p { margin: 6px 10px 10px; font-size: 0.85rem; color: var(--ink-soft); word-break: break-all; }

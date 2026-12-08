@@ -75,6 +75,10 @@ try {
   await page.waitForURL(`${BASE}/`);
   await page.waitForSelector('#account-button:not([hidden])');
   step('註冊後回大廳並顯示暱稱', (await page.locator('#account-name').innerText()) === '測試玩家');
+  step(
+    '頭像是中性圖示，不取暱稱字母',
+    (await page.locator('#avatar').innerText()).trim() === '' && (await page.locator('#avatar svg use').count()) === 1,
+  );
 
   const cookies = await desktop.cookies();
   const cookie = cookies.find((c) => c.name === 'yc_game_session');
