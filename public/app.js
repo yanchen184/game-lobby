@@ -94,7 +94,6 @@ function renderAccount() {
   $('login-link').hidden = Boolean(user);
   $('account-button').hidden = !user;
   if (user) {
-    $('avatar').textContent = user.name.slice(0, 1);
     $('account-name').textContent = user.name;
     $('account-email').textContent = user.email;
   } else {
