@@ -1,6 +1,7 @@
 // 對真實 Worker 驗證票證端點與 CORS 的來源白名單。
 // 用法：`npx wrangler dev --local --port 8788 --inspector-port 9230`（沿用 wrangler.toml 的 game.yanchen.app 路由），Worker 以正式網域規則執行，
 // 再 `BASE_URL=http://localhost:8788 node scripts/origin-check.mjs`。
+import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { verifyTicket } from './ticket.mjs';
 
@@ -38,7 +39,7 @@ async function call(path, { origin, cookie, method = 'GET', body, headers = {} }
 }
 
 const email = `origin-${Date.now()}@example.com`;
-const password = 'origin-password-123';
+const password = process.env.LOBBY_TEST_PASSWORD ?? `Test-${randomUUID()}`;
 const register = await call('/api/auth/register', { origin: GAMES.j7, method: 'POST', body: { name: '來源測試', email, password } });
 const setCookie = register.headers.get('Set-Cookie') ?? '';
 const cookie = setCookie.split(';')[0];

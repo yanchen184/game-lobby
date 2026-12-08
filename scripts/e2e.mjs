@@ -1,4 +1,5 @@
 // 以真實瀏覽器跑大廳 happy flow 並截圖。用法：先 `npm run dev`，再 `BASE_URL=http://localhost:8787 npm run test:e2e`。
+import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import { verifyTicket } from './ticket.mjs';
 const BASE = process.env.BASE_URL ?? 'http://localhost:8787';
 const OUT = process.env.SHOT_DIR ?? 'docs/screenshots';
 const email = `e2e-${Date.now()}@example.com`;
-const password = 'e2e-password-123';
+const password = process.env.LOBBY_TEST_PASSWORD ?? `Test-${randomUUID()}`;
 const results = [];
 const catalog = JSON.parse(await readFile(new URL('../src/games.json', import.meta.url), 'utf8'));
 const games = Array.isArray(catalog) ? catalog : catalog.games;

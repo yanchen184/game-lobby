@@ -1,6 +1,7 @@
 // 以真實瀏覽器驗證登入後導回（login.html?return=）只會去大廳同源或已登記的 https 遊戲 origin。
 // 用法：先 `npm run dev`，再 `BASE_URL=http://localhost:8787 node scripts/return-check.mjs`。
 // 大廳以外的網址一律由 Playwright 攔截並回應標記頁，不會真的連到外站。
+import { randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -8,7 +9,7 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:8787';
 const OUT = process.env.SHOT_DIR ?? 'docs/screenshots';
 const LOBBY = new URL(BASE).origin;
 const email = `return-${Date.now()}@example.com`;
-const password = 'return-password-123';
+const password = process.env.LOBBY_TEST_PASSWORD ?? `Test-${randomUUID()}`;
 const results = [];
 
 function step(name, ok, detail = '') {
