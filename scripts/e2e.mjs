@@ -53,8 +53,14 @@ try {
   await page.waitForSelector('#detail[open]');
   await settle(page);
   const detailText = await page.locator('#detail').innerText();
-  step('詳情顯示整備中且無開始按鈕', /整備中/.test(detailText) && (await page.locator('#detail a.btn-play').count()) === 0);
-  await page.screenshot({ path: `${OUT}/04-detail-preparing.png` });
+  const loveLetter = games.find((game) => game.id === 'love-letter');
+  const playLink = page.locator('#detail a.btn-play');
+  if (loveLetter.status === 'live') {
+    step('情書詳情提供正式遊戲入口', (await playLink.getAttribute('href')) === loveLetter.url);
+  } else {
+    step('情書整備中且無開始按鈕', /整備中/.test(detailText) && (await playLink.count()) === 0);
+  }
+  await page.screenshot({ path: `${OUT}/04-detail-love-letter.png` });
   await page.locator('#detail-close').click();
 
   await page.getByRole('link', { name: '登入' }).click();
