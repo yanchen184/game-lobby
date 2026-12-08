@@ -11,7 +11,7 @@
 | 台北狂騎 | `taipei-bike` | bike.yanchen.app | `https://bike.yanchen.app` | 未接入 | 需先確認有無可驗票的伺服器 |
 | 海鹽與紙 | `sea-salt-paper` | salt.yanchen.app | `https://salt.yanchen.app` | 未接入 | Firebase 專案，需一個能驗 ES256 票證的後端（例如換發 Firebase custom token） |
 | 永恆山谷 | `vale` | — | — | 未上線 | 上線後再接 |
-| 情書 | `love-letter` | love.yanchen.app（Cloudflare Worker） | `https://love.yanchen.app` | 已實作並合併（yanchen184/board-game-love-letter#2、#3），後端未部署 | `lobbyLogin` 等 Cloud Functions 需 Firebase `love-letter-84713` 升級 Blaze 後部署，之後做正式站驗收 |
+| 情書 | `love-letter` | love.yanchen.app（Cloudflare Worker `love-letter`，對局與驗票都在同一個 Worker） | `https://love.yanchen.app` | 已上線（yanchen184/board-game-love-letter#2、#3、#4） | 2026-12-08 正式站驗收：從大廳卡片進入，桌機 1440 與手機 390 兩個大廳帳號同房打完一場並登出 |
 | 記憶翻牌 | `memory` | GitHub Pages＋Railway 對戰伺服器（舊版，未含帳號） | `https://memory.yanchen.app`（規劃網域，DNS 尚未建立） | 已實作，未合併、未部署 | yanchen184/memory-battle#2；本機 round-trip 14/14（該 repo `docs/lobby-sso.md`）。前端不在 *.yanchen.app，登入後無法導回遊戲；未以帳號去重座位、重連不認帳號 |
 | 西洋棋 | `chess` | — | — | 未上線 | 同上 |
 | 黑白棋 | `reversi` | reversi.yanchen.app（Cloudflare Worker） | `https://reversi.yanchen.app` | 已接入並上線（yanchen184/react-reversi-game#3、#4） | 正式站驗收桌機 1440、手機 390 2/2：大廳登入、點卡片以大廳身分進入、打完一局、登出（該 repo `docs/lobby-sso.md`） |
