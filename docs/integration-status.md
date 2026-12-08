@@ -6,7 +6,7 @@
 
 | 遊戲 | id | 線上網址 | 登記來源 | 接入狀態 | 證據／下一步 |
 |------|----|----------|----------|----------|--------------|
-| 詐賭巫師 | `cheaty-mages` | ws.yanchen.app | `https://ws.yanchen.app` | 已實作，未合併、未部署 | yanchen184/cheaty-mages#25；本機 round-trip 11/11（該 repo `docs/lobby-sso.md`）。合併後該 repo 的 CD 會部署到正式站 |
+| 詐賭巫師 | `cheaty-mages` | ws.yanchen.app | `https://ws.yanchen.app` | 已接入並上線（yanchen184/cheaty-mages#27、#28；#25 的提交經 #27 合併） | 2026-12-08 正式站驗收 10/10：兩個大廳帳號（桌機 1440、手機 390）登入，`/api/lobby/me` 帶票證 200、無票證 401，同房加一台電腦打到最終排名，回大廳連結指向正式大廳 |
 | 戰旗 J7 Reborn | `j7` | j7.yanchen.app | `https://j7.yanchen.app` | 未接入 | 最新原始碼在 Mac，需在 Mac 上接 |
 | 台北狂騎 | `taipei-bike` | bike.yanchen.app | `https://bike.yanchen.app` | 未接入 | 需先確認有無可驗票的伺服器 |
 | 海鹽與紙 | `sea-salt-paper` | salt.yanchen.app | `https://salt.yanchen.app` | 未接入 | Firebase 專案，需一個能驗 ES256 票證的後端（例如換發 Firebase custom token） |
