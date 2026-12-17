@@ -379,6 +379,29 @@
       ],
       "statusNote": "正式環境實測可玩（2026-12-10：兩個大廳帳號從大廳卡片進入，線上 2v2 由電腦補兩席，中途斷線 15 秒內接回同一角色，打到結算；桌機 1280 與手機橫向 844）。",
       "image": "assets/pixel-brawl.webp"
+    },
+    {
+      "id": "squash-online",
+      "name": "迴牆對決 WallRally",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1–2 人（單機對電腦，或登入後線上 1v1）",
+      "summary": "3D 壁球，對電腦練習或用房號和朋友線上 1v1，三局兩勝。",
+      "gameplay": "移動到球的落點、按時機揮拍，把球打上前牆並讓對手接不到。系統自動判 let、stroke 與 no let。單機不需登入；線上模式以大廳帳號登入，一人開房取得 4 碼房號，另一人輸入房號加入，雙方準備後開打，三局兩勝，斷線 30 秒內回來可繼續，逾時判負。",
+      "features": [
+        "單機對電腦與教學",
+        "線上 1v1 房號對戰",
+        "斷線 30 秒內重連"
+      ],
+      "status": "live",
+      "url": "https://squash.yanchen.app/",
+      "origins": [
+        "https://squash.yanchen.app",
+        "https://wallrally.yanchen.app"
+      ],
+      "statusNote": "2026-12-17 上線：本機兩個登入帳號線上三局兩勝打完、結果雙方鏡像一致，中途斷線重連成功。",
+      "image": "assets/squash-online.webp"
     }
   ]
 }
