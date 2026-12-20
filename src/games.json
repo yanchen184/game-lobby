@@ -424,6 +424,28 @@
       ],
       "statusNote": "2026-12-17 上線：本機兩個登入帳號線上三局兩勝打完、結果雙方鏡像一致，中途斷線重連成功。",
       "image": "assets/squash-online.webp"
+    },
+    {
+      "id": "squash-unity",
+      "name": "迴牆對決 Unity（測試版）",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1–2 人（單機對電腦，或登入後線上 1v1）",
+      "summary": "迴牆對決的 Unity WebGL 測試版，可對電腦或用房號和朋友線上 1v1。",
+      "gameplay": "點地板跑位，按住往外拖再放開擊球，拖的方向、速度與長度決定球路。單機不需登入；線上對戰以大廳帳號登入，一人建立房間取得 4 碼房號，另一人輸入房號加入，雙方準備後開打，結算後可再來一場。",
+      "features": [
+        "Unity WebGL",
+        "線上 1v1 房號對戰",
+        "手機直式觸控"
+      ],
+      "status": "live",
+      "url": "https://squash-unity.yanchen.app/",
+      "origins": [
+        "https://squash-unity.yanchen.app"
+      ],
+      "statusNote": "測試版：Unity 6 WebGL 建置，線上 1v1 由 squash-unity.yanchen.app 的伺服器判定比賽。",
+      "image": "assets/squash-online.webp"
     }
   ]
 }
