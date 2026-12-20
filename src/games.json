@@ -381,6 +381,28 @@
       "image": "assets/pixel-brawl.webp"
     },
     {
+      "id": "pixel-brawl-unity",
+      "name": "像素格鬥 Unity（測試版）",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1–2 人（單機對電腦，或登入後線上 1v1）",
+      "summary": "像素格鬥的 Unity WebGL 測試版，可對電腦或用房號和朋友線上 1v1。",
+      "gameplay": "選角色，用移動、跳躍與攻擊把對手打到 K.O.。單機不需登入；線上對戰以大廳帳號登入，一人建立房間取得 10 碼房號或連結，另一人加入後由房主開打，結算後可再來一場。斷線 15 秒內回來可接回，逾時由電腦代打。",
+      "features": [
+        "Unity WebGL",
+        "線上 1v1（lockstep）",
+        "手機觸控搖桿"
+      ],
+      "status": "live",
+      "url": "https://brawl-unity.yanchen.app/",
+      "origins": [
+        "https://brawl-unity.yanchen.app"
+      ],
+      "statusNote": "測試版：Unity 6 WebGL 建置，線上 1v1 由 brawl.yanchen.app 的伺服器轉送雙方輸入，兩端各自模擬並比對狀態。",
+      "image": "assets/pixel-brawl.webp"
+    },
+    {
       "id": "squash-online",
       "name": "迴牆對決 WallRally",
       "categories": [
