@@ -15,7 +15,6 @@
 | 記憶翻牌 | `memory` | GitHub Pages＋Railway 對戰伺服器（舊版，未含帳號） | `https://memory.yanchen.app`（規劃網域，DNS 尚未建立） | 已實作，未合併、未部署 | yanchen184/memory-battle#2；本機 round-trip 14/14（該 repo `docs/lobby-sso.md`）。前端不在 *.yanchen.app，登入後無法導回遊戲；未以帳號去重座位、重連不認帳號 |
 | 西洋棋 | `chess` | — | — | 未上線 | 同上 |
 | 黑白棋 | `reversi` | reversi.yanchen.app（Cloudflare Worker） | `https://reversi.yanchen.app` | 已接入並上線（yanchen184/react-reversi-game#3、#4） | 正式站驗收桌機 1440、手機 390 2/2：大廳登入、點卡片以大廳身分進入、打完一局、登出（該 repo `docs/lobby-sso.md`） |
-| 自走棋 | `auto-chess` | — | — | 未上線 | 同上 |
 | 燼光長階 | `spire` | — | — | 未上線 | 同上 |
 | 倒球 | `ball-sort` | — | — | 未上線 | 同上 |
 | 21 點 | `blackjack` | blackjack.yanchen.app（Cloudflare Worker） | `https://blackjack.yanchen.app` | 已上線，正式環境實測可玩（2026-12-08） | yanchen184/blackjack-game#3；同一支 Worker 服務前端、`/api/blackjack/*` 與 `/ws/blackjack`，票證 `jti` 只能用一次 |

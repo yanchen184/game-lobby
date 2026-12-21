@@ -221,29 +221,6 @@
       "image": "assets/reversi.webp"
     },
     {
-      "id": "auto-chess",
-      "name": "自走棋",
-      "categories": [
-        "策略",
-        "對戰"
-      ],
-      "players": "2 人線上",
-      "summary": "布陣後自動交戰的雙人自走棋。",
-      "gameplay": "兩位玩家選擇角色與卡牌布陣，回合結算時部隊自動交戰，依結果判定勝負。",
-      "features": [
-        "雙人線上對局",
-        "角色與卡牌",
-        "自動戰鬥結算"
-      ],
-      "status": "live",
-      "url": "https://autochess.yanchen.app/",
-      "origins": [
-        "https://autochess.yanchen.app"
-      ],
-      "statusNote": "正式環境實測可玩（2026-12-08：從 game.yanchen.app 登入、伺服器驗大廳票證、兩個大廳帳號同局打完一場、登出；桌機 1440 與手機 390 皆通過）。",
-      "image": "assets/auto-chess.webp"
-    },
-    {
       "id": "spire",
       "name": "燼光長階",
       "categories": [
