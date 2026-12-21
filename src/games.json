@@ -446,6 +446,28 @@
       ],
       "statusNote": "測試版：Unity 6 WebGL 建置，線上 1v1 由 squash-unity.yanchen.app 的伺服器判定比賽。",
       "image": "assets/squash-online.webp"
+    },
+    {
+      "id": "open-world-rpg",
+      "name": "無垠圖誌（測試版）",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "在畫不完的手繪地圖上邊走邊打的開放世界動作 RPG，走到哪、地圖畫到哪。",
+      "gameplay": "移動探索草原、荒原與高地，用連擊打倒怪物。怪物出招前會在地上畫出紅色範圍，走出範圍或閃避就能躲開。打怪升級，點亮營火更新重生點。不需登入也能玩，登入後以大廳帳號名稱出發。",
+      "features": [
+        "無限生成世界",
+        "鍵鼠與手機觸控",
+        "同種子地圖可重現"
+      ],
+      "status": "live",
+      "url": "https://rpg.yanchen.app/",
+      "origins": [
+        "https://rpg.yanchen.app"
+      ],
+      "statusNote": "測試版：第一回合只開放包柏一位旅人，職業技能、裝備與地城在後續回合加入。",
+      "image": "assets/open-world-rpg.webp"
     }
   ]
 }
