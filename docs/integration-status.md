@@ -16,7 +16,7 @@
 | 西洋棋 | `chess` | — | — | 未上線 | 同上 |
 | 黑白棋 | `reversi` | reversi.yanchen.app（Cloudflare Worker） | `https://reversi.yanchen.app` | 已接入並上線（yanchen184/react-reversi-game#3、#4） | 正式站驗收桌機 1440、手機 390 2/2：大廳登入、點卡片以大廳身分進入、打完一局、登出（該 repo `docs/lobby-sso.md`） |
 | 自走棋 | `auto-chess` | — | — | 未上線 | 同上 |
-| 殺戮尖塔 | `spire` | — | — | 未上線 | 同上 |
+| 燼光長階 | `spire` | — | — | 未上線 | 同上 |
 | 倒球 | `ball-sort` | — | — | 未上線 | 同上 |
 | 21 點 | `blackjack` | blackjack.yanchen.app（Cloudflare Worker） | `https://blackjack.yanchen.app` | 已上線，正式環境實測可玩（2026-12-08） | yanchen184/blackjack-game#3；同一支 Worker 服務前端、`/api/blackjack/*` 與 `/ws/blackjack`，票證 `jti` 只能用一次 |
 | 自行車策略 | `cycling-strategy` | cycling-strategy.yanchen.app | `https://cycling-strategy.yanchen.app` | 已上線，2026-12-08 正式環境驗收通過 | yanchen184/cycling-strategy-game；同一支 Worker 服務前端與 `/api/*`，每個帳號一個 Durable Object，票證 `jti` 只能用一次 |

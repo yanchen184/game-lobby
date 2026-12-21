@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 const catalog = JSON.parse(readFileSync(new URL('../src/games.json', import.meta.url), 'utf8'));
-const REQUIRED = ['台北狂騎', '海鹽與紙', '永恆山谷', '情書', '記憶翻牌', '西洋棋', '黑白棋', '自走棋', '殺戮尖塔', '倒球', '21 點', '自行車策略', '戰旗 J7', '詐賭巫師'];
+const REQUIRED = ['台北狂騎', '海鹽與紙', '永恆山谷', '情書', '記憶翻牌', '西洋棋', '黑白棋', '自走棋', '燼光長階', '倒球', '21 點', '自行車策略', '戰旗 J7', '詐賭巫師'];
 
 test('catalog lists every confirmed game', () => {
   const names = catalog.games.map((g) => g.name).join('|');
