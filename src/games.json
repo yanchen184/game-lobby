@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-26",
   "categories": [
     "對戰",
     "派對",
@@ -10,8 +10,221 @@
   ],
   "games": [
     {
+      "id": "taipei-bike",
+      "name": "台北狂騎",
+      "section": "featured",
+      "categories": [
+        "對戰",
+        "其他"
+      ],
+      "players": "1–6 人（房主可加 0–5 台電腦）",
+      "summary": "在台北街頭競速的 3D 自行車遊戲。",
+      "gameplay": "每局隨機路線，選手之間會互相碰撞，沒有道具；另有台北東區路網可以自由騎車。",
+      "features": [
+        "3D 台北街景",
+        "電腦對手",
+        "自由騎車與商店"
+      ],
+      "status": "live",
+      "url": "https://bike.yanchen.app/",
+      "origins": [
+        "https://bike.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；單人流程已驗證，多人連線未驗證。",
+      "image": "assets/taipei-bike.webp"
+    },
+    {
+      "id": "squash-online",
+      "name": "迴牆對決 WallRally",
+      "section": "featured",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1–2 人（單機對電腦，或登入後線上 1v1）",
+      "summary": "3D 壁球，對電腦練習或用房號和朋友線上 1v1，三局兩勝。",
+      "gameplay": "移動到球的落點、按時機揮拍，把球打上前牆並讓對手接不到。系統自動判 let、stroke 與 no let。單機不需登入；線上模式以大廳帳號登入，一人開房取得 4 碼房號，另一人輸入房號加入，雙方準備後開打，三局兩勝，斷線 30 秒內回來可繼續，逾時判負。",
+      "features": [
+        "單機對電腦與教學",
+        "線上 1v1 房號對戰",
+        "斷線 30 秒內重連"
+      ],
+      "status": "live",
+      "url": "https://squash.yanchen.app/",
+      "origins": [
+        "https://squash.yanchen.app",
+        "https://wallrally.yanchen.app"
+      ],
+      "statusNote": "2026-12-17 上線：本機兩個登入帳號線上三局兩勝打完、結果雙方鏡像一致，中途斷線重連成功。",
+      "image": "assets/squash-online.webp"
+    },
+    {
+      "id": "open-world-rpg",
+      "name": "無垠圖誌（測試版）",
+      "section": "featured",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "在畫不完的手繪地圖上邊走邊打的開放世界動作 RPG，走到哪、地圖畫到哪。",
+      "gameplay": "移動探索草原、荒原與高地，用連擊打倒怪物。怪物出招前會在地上畫出紅色範圍，走出範圍或閃避就能躲開。打怪升級，點亮營火更新重生點。不需登入也能玩，登入後以大廳帳號名稱出發。",
+      "features": [
+        "無限生成世界",
+        "鍵鼠與手機觸控",
+        "同種子地圖可重現"
+      ],
+      "status": "live",
+      "url": "https://rpg.yanchen.app/",
+      "origins": [
+        "https://rpg.yanchen.app"
+      ],
+      "statusNote": "測試版：第一回合只開放包柏一位旅人，職業技能、裝備與地城在後續回合加入。",
+      "image": "assets/open-world-rpg.webp"
+    },
+    {
+      "id": "pixel-brawl",
+      "name": "像素格鬥",
+      "section": "featured",
+      "categories": [
+        "對戰",
+        "派對"
+      ],
+      "players": "1–4 人（單機對電腦，或登入後線上開房，空位由電腦補）",
+      "summary": "2.5D 像素亂鬥，1v1 或 2v2，可單機也可線上開房和朋友對打。",
+      "gameplay": "選角色與隊伍，用移動、跑步、三段攻擊、跳躍、防禦與消耗 MP 的招式，撿起道具丟向對手，把對方全隊打倒的一方獲勝。單機不需登入；線上模式以大廳帳號開房，分享 10 碼房號或連結，最多 4 人，房主開打，空位由電腦補，斷線 15 秒內可接回同一角色。",
+      "features": [
+        "1v1／2v2 與電腦補位",
+        "線上房間與斷線重連",
+        "手機橫向觸控"
+      ],
+      "status": "live",
+      "url": "https://brawl.yanchen.app/",
+      "origins": [
+        "https://brawl.yanchen.app"
+      ],
+      "statusNote": "正式環境實測可玩（2026-12-10：兩個大廳帳號從大廳卡片進入，線上 2v2 由電腦補兩席，中途斷線 15 秒內接回同一角色，打到結算；桌機 1280 與手機橫向 844）。",
+      "image": "assets/pixel-brawl.webp"
+    },
+    {
+      "id": "spire",
+      "name": "燼光長階",
+      "section": "featured",
+      "categories": [
+        "卡牌",
+        "策略"
+      ],
+      "players": "1 人",
+      "summary": "選角後一路戰鬥向上的牌組構築冒險。",
+      "gameplay": "選擇角色後進入戰鬥，出牌攻擊與格擋、管理能量與雷珠，擊敗敵人繼續前進。",
+      "features": [
+        "牌組構築",
+        "格擋與雷珠",
+        "勝敗結算"
+      ],
+      "status": "live",
+      "url": "https://spire.yanchen.app/",
+      "origins": [
+        "https://spire.yanchen.app"
+      ],
+      "statusNote": "正式環境實測可玩（2026-12-07：大廳登入、身分、打完一局、登出；桌機與手機皆通過）。",
+      "image": "assets/spire.webp"
+    },
+    {
+      "id": "greenling",
+      "name": "小綠園 Greenling",
+      "section": "featured",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "把一樣的植物拖在一起合成，一路養到星星樹的放置花園。",
+      "gameplay": "兩株相同的植物拖到一起，就會合成下一階，共 12 種。植物會自己產金幣，訪客會點名想要的植物。金幣買升級和新花圃，種出星星樹後可以重新開園，換取永久加成。",
+      "features": [
+        "12 階植物合成",
+        "離線也會產金幣",
+        "每日目標與連續登入"
+      ],
+      "status": "live",
+      "url": "https://greenling.yanchen.app/",
+      "origins": [
+        "https://greenling.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/greenling.webp"
+    },
+    {
+      "id": "tidelight",
+      "name": "潮燈 Tidelight",
+      "section": "featured",
+      "categories": [
+        "策略",
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "守住海上燈塔，用光束和照明彈擋下霧裡的海怪。",
+      "gameplay": "燈塔光束會自動掃射，你決定照明彈丟在哪裡、螢光要升級什麼。每 5 波來一隻大怪。燈滅之後帶著珍珠回港口，買永久升級再出航。",
+      "features": [
+        "一指就能玩",
+        "局內與永久兩種升級",
+        "每日挑戰與圖鑑"
+      ],
+      "status": "live",
+      "url": "https://tidelight.yanchen.app/",
+      "origins": [
+        "https://tidelight.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/tidelight.webp"
+    },
+    {
+      "id": "lasso-drift",
+      "name": "套索甩尾 Lasso Drift",
+      "section": "featured",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "甩尾繞圈圍住無人機，尾跡一閉合就全部電掉。",
+      "gameplay": "車子會朝滑鼠或手指的方向開，開過的地方留下發光尾跡。繞一圈碰到自己的尾跡，圈內的無人機就全部電掉。短時間連續圈到會累積連鎖加分，撿到的零件用來升級和解鎖新車。",
+      "features": [
+        "一局 1–3 分鐘",
+        "5 台車可解鎖",
+        "每日挑戰與任務"
+      ],
+      "status": "live",
+      "url": "https://lasso-drift.yanchen.app/",
+      "origins": [
+        "https://lasso-drift.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/lasso-drift.webp"
+    },
+    {
+      "id": "glowroot",
+      "name": "光根 Glowroot（每日解謎）",
+      "section": "featured",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "每天三座新花園，轉動根脈，讓每朵花苞接回發光古樹。",
+      "gameplay": "點一下方塊就會轉動，把散開的根全部接回中央古樹，花苞就會開。每天三座花園，所有人題目相同；解完可以繼續挑戰無限的荒野關卡，用種子收集溫室植物。",
+      "features": [
+        "每日三題、所有人同題",
+        "連續天數與成績分享",
+        "無限荒野關卡"
+      ],
+      "status": "live",
+      "url": "https://glowroot.yanchen.app/",
+      "origins": [
+        "https://glowroot.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/glowroot.webp"
+    },
+    {
       "id": "j7",
       "name": "戰旗 J7 Reborn",
+      "section": "more",
       "categories": [
         "策略",
         "卡牌",
@@ -35,54 +248,9 @@
       "imageNote": "概念插畫，尚未核對是否符合遊戲美術。"
     },
     {
-      "id": "taipei-bike",
-      "name": "台北狂騎",
-      "categories": [
-        "對戰",
-        "其他"
-      ],
-      "players": "1–6 人（房主可加 0–5 台電腦）",
-      "summary": "在台北街頭競速的 3D 自行車遊戲。",
-      "gameplay": "每局隨機路線，選手之間會互相碰撞，沒有道具；另有台北東區路網可以自由騎車。",
-      "features": [
-        "3D 台北街景",
-        "電腦對手",
-        "自由騎車與商店"
-      ],
-      "status": "live",
-      "url": "https://bike.yanchen.app/",
-      "origins": [
-        "https://bike.yanchen.app"
-      ],
-      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；單人流程已驗證，多人連線未驗證。",
-      "image": "assets/taipei-bike.webp"
-    },
-    {
-      "id": "sea-salt-paper",
-      "name": "海鹽與紙",
-      "categories": [
-        "卡牌",
-        "派對"
-      ],
-      "players": "2–4 人（可加電腦玩家）",
-      "summary": "收集海洋卡牌、打出雙牌組合的紙藝卡牌遊戲。",
-      "gameplay": "輪流取牌，湊成雙牌組合打出效果；分數足夠時宣告結束本輪，再依規則計分。",
-      "features": [
-        "線上房間與斷線重連",
-        "電腦玩家代打",
-        "紙藝美術主題"
-      ],
-      "status": "live",
-      "url": "https://salt.yanchen.app/",
-      "origins": [
-        "https://salt.yanchen.app"
-      ],
-      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；修正中的 PR #1 尚未部署。",
-      "image": "assets/sea-salt-paper.webp"
-    },
-    {
       "id": "cheaty-mages",
       "name": "詐賭巫師",
+      "section": "more",
       "categories": [
         "派對",
         "卡牌"
@@ -104,8 +272,33 @@
       "image": "assets/cheaty-mages.webp"
     },
     {
+      "id": "sea-salt-paper",
+      "name": "海鹽與紙",
+      "section": "more",
+      "categories": [
+        "卡牌",
+        "派對"
+      ],
+      "players": "2–4 人（可加電腦玩家）",
+      "summary": "收集海洋卡牌、打出雙牌組合的紙藝卡牌遊戲。",
+      "gameplay": "輪流取牌，湊成雙牌組合打出效果；分數足夠時宣告結束本輪，再依規則計分。",
+      "features": [
+        "線上房間與斷線重連",
+        "電腦玩家代打",
+        "紙藝美術主題"
+      ],
+      "status": "live",
+      "url": "https://salt.yanchen.app/",
+      "origins": [
+        "https://salt.yanchen.app"
+      ],
+      "statusNote": "網站可開啟（2026-12-06 檢查回應 200）；修正中的 PR #1 尚未部署。",
+      "image": "assets/sea-salt-paper.webp"
+    },
+    {
       "id": "vale",
       "name": "永恆山谷",
+      "section": "more",
       "categories": [
         "卡牌",
         "策略"
@@ -130,6 +323,7 @@
     {
       "id": "love-letter",
       "name": "情書",
+      "section": "more",
       "categories": [
         "卡牌",
         "派對"
@@ -151,32 +345,146 @@
       "image": "assets/love-letter.webp"
     },
     {
-      "id": "memory",
-      "name": "記憶翻牌",
+      "id": "cycling-tactics",
+      "name": "風馳電掣",
+      "section": "more",
       "categories": [
-        "派對",
-        "其他"
+        "策略",
+        "對戰"
       ],
-      "players": "1 人對電腦，或 2 人同機／連線",
-      "summary": "考驗記憶力的翻牌配對對戰。",
-      "gameplay": "輪流翻開兩張牌，配對成功得分並繼續翻；全部配完後分數高者獲勝。",
+      "players": "1 人（對電腦）",
+      "summary": "組三人車隊、靠破風與輪換搶先衝線的回合制自行車戰術遊戲。",
+      "gameplay": "與電腦以 1-2-2-1 順序各選三名車手，每回合踩踏、休息、發動技能或換位，領騎替隊友破風；在 20 格賽道與天氣變化中管理體力，先抵達終點的車隊獲勝。大廳帳號模式由伺服器判定並記錄戰績。",
       "features": [
-        "電腦對手",
-        "同機雙人",
-        "連線對戰（大廳帳號）",
-        "對局紀錄"
+        "10 名不同特性的車手",
+        "破風、體力與天氣",
+        "大廳帳號戰績"
       ],
       "status": "live",
-      "url": "https://memory.yanchen.app/",
+      "url": "https://cycling.yanchen.app/",
       "origins": [
-        "https://memory.yanchen.app"
+        "https://cycling.yanchen.app"
       ],
-      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、伺服器驗證身分、兩個大廳帳號同房打完一局、登出；桌機與手機皆通過）。",
-      "image": "assets/memory.webp"
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、打完一場、重新整理後戰績保留、登出；桌機與手機皆通過）。與「自行車策略」是不同專案。",
+      "image": "assets/cycling-tactics.webp"
+    },
+    {
+      "id": "cycling-strategy",
+      "name": "自行車策略",
+      "section": "more",
+      "categories": [
+        "策略",
+        "對戰"
+      ],
+      "players": "1 人對 1–3 位電腦（大廳帳號）；本機模式 2–4 人輪流",
+      "summary": "在賽道上分配體力、搶先衝線的自行車賽策略遊戲。",
+      "gameplay": "選賽道與車手後，每回合選短衝、保存體力、借力、攻擊或恢復推進車手，天氣與路段會改變效果；先抵達終點者獲勝。大廳帳號模式由伺服器結算並保存戰績。",
+      "features": [
+        "四種車手特殊能力",
+        "電腦對手",
+        "大廳帳號戰績"
+      ],
+      "status": "live",
+      "url": "https://cycling-strategy.yanchen.app/",
+      "origins": [
+        "https://cycling-strategy.yanchen.app"
+      ],
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、遊戲顯示大廳暱稱、1 人對 2 位電腦打完一場、登出；桌機 1440 與手機 390 皆通過）。",
+      "image": "assets/cycling-strategy.webp"
+    },
+    {
+      "id": "ball-sort",
+      "name": "倒球",
+      "section": "more",
+      "categories": [
+        "其他"
+      ],
+      "players": "1 人",
+      "summary": "把同色球倒進同一支試管的益智關卡。",
+      "gameplay": "每次把試管最上方的球倒到另一支試管，只能疊在同色球上或倒進空管；所有試管都同色即過關。",
+      "features": [
+        "關卡出題",
+        "存檔續玩",
+        "結算紀錄"
+      ],
+      "status": "live",
+      "url": "https://ballsort.yanchen.app/",
+      "origins": [
+        "https://ballsort.yanchen.app"
+      ],
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、完整一局入門、登出；桌機與手機皆通過）。",
+      "image": "assets/ball-sort.webp"
+    },
+    {
+      "id": "pixel-squash",
+      "name": "像素壁球 Pixel Squash",
+      "section": "more",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1 人（對電腦）",
+      "summary": "像素角色的 3D 壁球，從社團新生一路打上 8 階天梯。",
+      "gameplay": "用 WASD 或方向鍵跑位，空白鍵或 J 抽球、K 挑高、L 放小球，先到 11 分且領先 2 分獲勝。可以打生涯天梯、每日挑戰，或選輕鬆、標準、挑戰直接開打。",
+      "features": [
+        "8 階生涯天梯",
+        "每日挑戰",
+        "3 分鐘新手教學"
+      ],
+      "status": "live",
+      "url": "https://sq.yanchen.app/",
+      "origins": [
+        "https://sq.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/pixel-squash.webp"
+    },
+    {
+      "id": "pixel-tennis",
+      "name": "網球對戰",
+      "section": "more",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1–2 人（對電腦，或分享連結線上對戰）",
+      "summary": "俯視像素網球，打電腦或把連結傳給朋友直接開打。",
+      "gameplay": "用 WASD 或方向鍵移動，空白鍵發球與揮拍。電腦分簡單、普通、困難三級；要和朋友打，就複製對戰連結傳過去，對方加入即開打，也能看電腦對打。",
+      "features": [
+        "三種電腦難度",
+        "連結邀請線上對戰",
+        "電腦對打觀戰"
+      ],
+      "status": "live",
+      "url": "https://ts.yanchen.app/",
+      "origins": [
+        "https://ts.yanchen.app"
+      ],
+      "statusNote": "2026-12-26 正式站實測對電腦可開打；線上對戰未重測。",
+      "image": "assets/pixel-tennis.webp"
+    },
+    {
+      "id": "pixel-badminton",
+      "name": "像素羽球 Pixel Badminton",
+      "section": "more",
+      "categories": [
+        "對戰"
+      ],
+      "players": "1 人（對電腦）",
+      "summary": "挑好時機揮拍，用殺球、吊球和平抽打倒電腦對手。",
+      "gameplay": "在下方場區跑位，羽球落到擊球高度的瞬間揮拍最準。J 殺球、K 吊球、L 平抽、空白鍵高遠球，Shift 魚躍救球，先得 11 分獲勝。",
+      "features": [
+        "三種電腦難度",
+        "四種球路",
+        "鍵盤與手機觸控"
+      ],
+      "status": "live",
+      "url": "https://pixel-badminton.web.app/",
+      "statusNote": "2026-12-26 正式站實測可開啟並進入遊戲。",
+      "image": "assets/pixel-badminton.webp"
     },
     {
       "id": "chess",
       "name": "西洋棋",
+      "section": "classic",
       "categories": [
         "棋類",
         "對戰"
@@ -200,6 +508,7 @@
     {
       "id": "reversi",
       "name": "黑白棋",
+      "section": "classic",
       "categories": [
         "棋類",
         "對戰"
@@ -221,53 +530,9 @@
       "image": "assets/reversi.webp"
     },
     {
-      "id": "spire",
-      "name": "燼光長階",
-      "categories": [
-        "卡牌",
-        "策略"
-      ],
-      "players": "1 人",
-      "summary": "選角後一路戰鬥向上的牌組構築冒險。",
-      "gameplay": "選擇角色後進入戰鬥，出牌攻擊與格擋、管理能量與雷珠，擊敗敵人繼續前進。",
-      "features": [
-        "牌組構築",
-        "格擋與雷珠",
-        "勝敗結算"
-      ],
-      "status": "live",
-      "url": "https://spire.yanchen.app/",
-      "origins": [
-        "https://spire.yanchen.app"
-      ],
-      "statusNote": "正式環境實測可玩（2026-12-07：大廳登入、身分、打完一局、登出；桌機與手機皆通過）。",
-      "image": "assets/spire.webp"
-    },
-    {
-      "id": "ball-sort",
-      "name": "倒球",
-      "categories": [
-        "其他"
-      ],
-      "players": "1 人",
-      "summary": "把同色球倒進同一支試管的益智關卡。",
-      "gameplay": "每次把試管最上方的球倒到另一支試管，只能疊在同色球上或倒進空管；所有試管都同色即過關。",
-      "features": [
-        "關卡出題",
-        "存檔續玩",
-        "結算紀錄"
-      ],
-      "status": "live",
-      "url": "https://ballsort.yanchen.app/",
-      "origins": [
-        "https://ballsort.yanchen.app"
-      ],
-      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、完整一局入門、登出；桌機與手機皆通過）。",
-      "image": "assets/ball-sort.webp"
-    },
-    {
       "id": "blackjack",
       "name": "21 點",
+      "section": "classic",
       "categories": [
         "卡牌",
         "對戰"
@@ -289,77 +554,34 @@
       "image": "assets/blackjack.webp"
     },
     {
-      "id": "cycling-strategy",
-      "name": "自行車策略",
+      "id": "memory",
+      "name": "記憶翻牌",
+      "section": "classic",
       "categories": [
-        "策略",
-        "對戰"
+        "派對",
+        "其他"
       ],
-      "players": "1 人對 1–3 位電腦（大廳帳號）；本機模式 2–4 人輪流",
-      "summary": "在賽道上分配體力、搶先衝線的自行車賽策略遊戲。",
-      "gameplay": "選賽道與車手後，每回合選短衝、保存體力、借力、攻擊或恢復推進車手，天氣與路段會改變效果；先抵達終點者獲勝。大廳帳號模式由伺服器結算並保存戰績。",
+      "players": "1 人對電腦，或 2 人同機／連線",
+      "summary": "考驗記憶力的翻牌配對對戰。",
+      "gameplay": "輪流翻開兩張牌，配對成功得分並繼續翻；全部配完後分數高者獲勝。",
       "features": [
-        "四種車手特殊能力",
         "電腦對手",
-        "大廳帳號戰績"
+        "同機雙人",
+        "連線對戰（大廳帳號）",
+        "對局紀錄"
       ],
       "status": "live",
-      "url": "https://cycling-strategy.yanchen.app/",
+      "url": "https://memory.yanchen.app/",
       "origins": [
-        "https://cycling-strategy.yanchen.app"
+        "https://memory.yanchen.app"
       ],
-      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、遊戲顯示大廳暱稱、1 人對 2 位電腦打完一場、登出；桌機 1440 與手機 390 皆通過）。",
-      "image": "assets/cycling-strategy.webp"
-    },
-    {
-      "id": "cycling-tactics",
-      "name": "風馳電掣",
-      "categories": [
-        "策略",
-        "對戰"
-      ],
-      "players": "1 人（對電腦）",
-      "summary": "組三人車隊、靠破風與輪換搶先衝線的回合制自行車戰術遊戲。",
-      "gameplay": "與電腦以 1-2-2-1 順序各選三名車手，每回合踩踏、休息、發動技能或換位，領騎替隊友破風；在 20 格賽道與天氣變化中管理體力，先抵達終點的車隊獲勝。大廳帳號模式由伺服器判定並記錄戰績。",
-      "features": [
-        "10 名不同特性的車手",
-        "破風、體力與天氣",
-        "大廳帳號戰績"
-      ],
-      "status": "live",
-      "url": "https://cycling.yanchen.app/",
-      "origins": [
-        "https://cycling.yanchen.app"
-      ],
-      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、身分、打完一場、重新整理後戰績保留、登出；桌機與手機皆通過）。與「自行車策略」是不同專案。",
-      "image": "assets/cycling-tactics.webp"
-    },
-    {
-      "id": "pixel-brawl",
-      "name": "像素格鬥",
-      "categories": [
-        "對戰",
-        "派對"
-      ],
-      "players": "1–4 人（單機對電腦，或登入後線上開房，空位由電腦補）",
-      "summary": "2.5D 像素亂鬥，1v1 或 2v2，可單機也可線上開房和朋友對打。",
-      "gameplay": "選角色與隊伍，用移動、跑步、三段攻擊、跳躍、防禦與消耗 MP 的招式，撿起道具丟向對手，把對方全隊打倒的一方獲勝。單機不需登入；線上模式以大廳帳號開房，分享 10 碼房號或連結，最多 4 人，房主開打，空位由電腦補，斷線 15 秒內可接回同一角色。",
-      "features": [
-        "1v1／2v2 與電腦補位",
-        "線上房間與斷線重連",
-        "手機橫向觸控"
-      ],
-      "status": "live",
-      "url": "https://brawl.yanchen.app/",
-      "origins": [
-        "https://brawl.yanchen.app"
-      ],
-      "statusNote": "正式環境實測可玩（2026-12-10：兩個大廳帳號從大廳卡片進入，線上 2v2 由電腦補兩席，中途斷線 15 秒內接回同一角色，打到結算；桌機 1280 與手機橫向 844）。",
-      "image": "assets/pixel-brawl.webp"
+      "statusNote": "正式環境實測可玩（2026-12-08：大廳登入、伺服器驗證身分、兩個大廳帳號同房打完一局、登出；桌機與手機皆通過）。",
+      "image": "assets/memory.webp"
     },
     {
       "id": "pixel-brawl-unity",
       "name": "像素格鬥 Unity（測試版）",
+      "section": "beta",
       "categories": [
         "對戰"
       ],
@@ -380,31 +602,9 @@
       "image": "assets/pixel-brawl.webp"
     },
     {
-      "id": "squash-online",
-      "name": "迴牆對決 WallRally",
-      "categories": [
-        "對戰"
-      ],
-      "players": "1–2 人（單機對電腦，或登入後線上 1v1）",
-      "summary": "3D 壁球，對電腦練習或用房號和朋友線上 1v1，三局兩勝。",
-      "gameplay": "移動到球的落點、按時機揮拍，把球打上前牆並讓對手接不到。系統自動判 let、stroke 與 no let。單機不需登入；線上模式以大廳帳號登入，一人開房取得 4 碼房號，另一人輸入房號加入，雙方準備後開打，三局兩勝，斷線 30 秒內回來可繼續，逾時判負。",
-      "features": [
-        "單機對電腦與教學",
-        "線上 1v1 房號對戰",
-        "斷線 30 秒內重連"
-      ],
-      "status": "live",
-      "url": "https://squash.yanchen.app/",
-      "origins": [
-        "https://squash.yanchen.app",
-        "https://wallrally.yanchen.app"
-      ],
-      "statusNote": "2026-12-17 上線：本機兩個登入帳號線上三局兩勝打完、結果雙方鏡像一致，中途斷線重連成功。",
-      "image": "assets/squash-online.webp"
-    },
-    {
       "id": "squash-unity",
       "name": "迴牆對決 Unity（測試版）",
+      "section": "beta",
       "categories": [
         "對戰"
       ],
@@ -425,26 +625,42 @@
       "image": "assets/squash-online.webp"
     },
     {
-      "id": "open-world-rpg",
-      "name": "無垠圖誌（測試版）",
+      "id": "escape-room",
+      "name": "RPG Maker 密室逃脫（測試版）",
+      "section": "beta",
       "categories": [
         "其他"
       ],
       "players": "1 人",
-      "summary": "在畫不完的手繪地圖上邊走邊打的開放世界動作 RPG，走到哪、地圖畫到哪。",
-      "gameplay": "移動探索草原、荒原與高地，用連擊打倒怪物。怪物出招前會在地上畫出紅色範圍，走出範圍或閃避就能躲開。打怪升級，點亮營火更新重生點。不需登入也能玩，登入後以大廳帳號名稱出發。",
+      "summary": "像素風密室解謎，翻找房間線索，解開門鎖往下一關走。",
+      "gameplay": "用 WASD 或方向鍵走動，靠近物件按 E 調查。找齊線索、解開機關，就能打開門離開房間。右上角可以替角色換髮色和衣服。",
       "features": [
-        "無限生成世界",
-        "鍵鼠與手機觸控",
-        "同種子地圖可重現"
+        "5 個關卡",
+        "角色換裝",
+        "全動畫像素場景"
       ],
       "status": "live",
-      "url": "https://rpg.yanchen.app/",
-      "origins": [
-        "https://rpg.yanchen.app"
-      ],
-      "statusNote": "測試版：第一回合只開放包柏一位旅人，職業技能、裝備與地城在後續回合加入。",
-      "image": "assets/open-world-rpg.webp"
+      "url": "https://yanchen184.github.io/rpg-scene-engine/",
+      "statusNote": "測試版：2026-12-26 實測可進入第 1 關，首次載入約 10 秒。",
+      "image": "assets/escape-room.webp"
+    }
+  ],
+  "sections": [
+    {
+      "id": "featured",
+      "name": "主打原創"
+    },
+    {
+      "id": "more",
+      "name": "更多原創與多人桌遊"
+    },
+    {
+      "id": "classic",
+      "name": "經典棋牌"
+    },
+    {
+      "id": "beta",
+      "name": "測試版"
     }
   ]
 }
