@@ -1,4 +1,4 @@
-const state = { games: [], categories: [], user: null, recentPlays: [], query: '', category: '全部', liveOnly: false };
+const state = { games: [], categories: [], sections: [], user: null, recentPlays: [], query: '', category: '全部', liveOnly: false };
 const $ = (id) => document.getElementById(id);
 
 function el(tag, props = {}, children = []) {
@@ -71,9 +71,20 @@ function matches(game) {
   return state.query.split(/\s+/).every((word) => haystack.includes(word));
 }
 
+function sectionBlock(section, games) {
+  const titleId = `section-${section.id}`;
+  return el('section', { class: `game-section section-${section.id}`, 'aria-labelledby': titleId }, [
+    el('h2', { class: 'game-section-title', id: titleId, text: section.name }),
+    el('div', { class: 'grid' }, games.map(card)),
+  ]);
+}
+
 function renderGrid() {
   const visible = state.games.filter(matches);
-  $('grid').replaceChildren(...visible.map(card));
+  const blocks = state.sections
+    .map((section) => ({ section, games: visible.filter((g) => g.section === section.id) }))
+    .filter(({ games }) => games.length > 0);
+  $('sections').replaceChildren(...blocks.map(({ section, games }) => sectionBlock(section, games)));
   $('empty').hidden = visible.length > 0;
   const live = visible.filter((g) => g.status === 'live').length;
   $('result-count').textContent = `共 ${visible.length} 款遊戲，${live} 款可遊玩`;
@@ -172,6 +183,7 @@ async function init() {
     const catalog = await api('/api/games');
     state.games = catalog.games;
     state.categories = catalog.categories;
+    state.sections = catalog.sections;
     $('checked-at').textContent = catalog.checkedAt;
   } catch (error) {
     $('result-count').textContent = `目錄載入失敗：${error.message}`;

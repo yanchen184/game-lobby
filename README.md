@@ -27,7 +27,7 @@ game.yanchen.app 的遊戲入口：列出所有遊戲，並提供跨 *.yanchen.a
 
 | 路徑 | 內容 |
 |------|------|
-| `src/games.json` | 遊戲目錄：名稱、玩法、人數、狀態、網址、插畫 |
+| `src/games.json` | 遊戲目錄：名稱、玩法、人數、狀態、網址、插畫；`sections` 是分區順序，`games` 的排列就是卡片順序 |
 | `src/worker.js` | 路由、cookie、CORS |
 | `src/account-store.js` | Durable Object：帳號、session、票證簽發、遊玩紀錄 |
 | `public/` | 大廳、登入頁、SDK |
@@ -65,6 +65,8 @@ Session cookie `yc_game_session`：HttpOnly、Secure、SameSite=Lax、Domain=.ya
 | `/.well-known/jwks.json` | 任何來源（`*`，公鑰） |
 
 大廳本身跑在 localhost 時，`http://localhost`、`http://127.0.0.1` 的任何埠都視為已登記，供本機開發與各遊戲 CI 使用。
+
+網址不在 `*.yanchen.app` 的遊戲不登記 `origins`，大廳只提供連結。
 
 新遊戲上線到自己的子網域時，把該 origin 加進 `origins` 並重新部署大廳，否則 SDK 的 `session()`、`ticket()` 會被瀏覽器擋下。
 
